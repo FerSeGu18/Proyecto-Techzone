@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laptops - TechZone</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <h1><a href="index.html">TechZone</a></h1>
+      <nav>
+        <a href="index.html">Inicio</a>
+        <a href="celulares.html">Celulares</a>
+        <a href="laptops.html" class="active">Laptops</a>
+        <a href="comparaciones.html">Comparaciones</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="header-btn" id="theme-toggle-btn" aria-label="Cambiar tema">🌙 Oscuro</button>
+        <button type="button" class="header-btn cart-btn" id="cart-open-btn" aria-label="Abrir carrito">
+          🛒 Carrito (<span class="cart-count">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Laptops Recomendadas</h2>
+      <p class="section-subtitle">Busca por nombre o especificaciones, filtra por marca o favoritos, y haz clic en cualquier equipo para ver su galería técnica completa.</p>
+
+      <!-- BUSCADOR Y FILTROS -->
+      <div class="catalog-controls">
+        <div class="search-row">
+          <input type="search" id="search-input" class="search-input" placeholder="Buscar laptop por nombre o specs (ej. RTX, M4 Max, OLED, 32GB, Ryzen)...">
+          <button type="button" id="filter-favorites-btn" class="fav-filter-btn" aria-pressed="false">
+            ❤️ Solo Favoritos (<span id="fav-filter-count">0</span>)
+          </button>
+        </div>
+        <div id="brand-filters" class="brand-filters" aria-label="Filtrar por marca"></div>
+        <p id="results-count" class="results-count">Mostrando 15 de 15 productos</p>
+      </div>
+
+      <!-- SECCIÓN DE PRODUCTOS -->
+      <div class="devices-grid">
+
+        <!-- DISPOSITIVO 1 -->
+        <div class="device-card" data-id="macm4" data-name="Apple MacBook Pro 16&quot; (M4 Max)" data-brand="Apple" data-price="69999" data-img="laptops/MacBook Pro 16 img1.webp" data-modal="modal-1">
+          <button type="button" class="btn-fav" data-id="macm4" data-name="Apple MacBook Pro 16&quot; (M4 Max)" aria-label="Agregar a favoritos">🤍</button>
+          <img class="cover-img" src="laptops/MacBook Pro 16 img1.webp" alt="Apple MacBook Pro 16">
+          <span class="brand-tag">Apple</span>
+          <h3>Apple MacBook Pro 16" (M4 Max)</h3>
+          <p class="price">$69,999 MXN</p>
+          <div class="card-actions">
+            <button type="button" class="btn-detail" onclick="openModal('modal-1')">Ver Detalles</button>
+            <button type="button" class="btn-buy">Comprar</button>
+          </div>
+        </div>
+
+        <!-- DISPOSITIVO 2 -->
+        <div class="device-card" data-id="asustuf" data-name="ASUS TUF Gaming F16" data-brand="ASUS" data-price="22499" data-img="laptops/ASUS TUF Gaming F16 img1.jpg" data-modal="modal-2">
+          <button type="button" class="btn-fav" data-id="asustuf" data-name="ASUS TUF Gaming F16" aria-label="Agregar a favoritos">🤍</button>
+          <img class="cover-img" src="laptops/ASUS TUF Gaming F16 img1.jpg" alt="ASUS TUF Gaming F16">
+          <span class="brand-tag">ASUS</span>
+          <h3>ASUS TUF Gaming F16</h3>
+          <p class="price">$22,499 MXN</p>
+          <div class="card-actions">
+            <button type="button" class="btn-detail" onclick="openModal('modal-2')">Ver Detalles</button>
+            <button type="button" class="btn-buy">Comprar</button>
+          </div>
+        </div>
+
+        <!-- DISPOSITIVO 3 -->
+        <div class="device-card" data-id="legion7i" data-name="Lenovo Legion Pro 7i" data-brand="Lenovo" data-price="54999" data-img="laptops/Lenovo Legion Pro 7i img1.jpg" data-modal="modal-3">
+          <button type="button" class="btn-fav" data-id="legion7i" data-name="Lenovo Legion Pro 7i" aria-label="Agregar a favoritos">🤍</button>
+          <img class="cover-img" src="laptops/Lenovo Legion Pro 7i img1.jpg" alt="Lenovo Legion Pro 7i">
+          <span class="brand-tag">Lenovo</span>
+          <h3>Lenovo Legion Pro 7i</h3>
+          <p class="price">$54,999 MXN</p>
+          <div class="card-actions">
+            <button type="button" class="btn-detail" onclick="openModal('modal-3')">Ver Detalles</button>
+            <button type="button" class="btn-buy">Comprar</button>
+          </div>
+        </div>
+
+        <!-- DISPOSITIVO 4 -->
+        <div class="device-card" data-id="dellxps14" data-name="Dell XPS 14" data-brand="Dell" data-price="38999" data-img="laptops/Dell XPS 14 img1.jpg" data-modal="modal-4">
+          <button type="button" class="btn-fav" data-id="dellxps14" data-name="Dell XPS 14" aria-label="Agregar a favoritos">🤍</button>
+          <img class="cover-img" src="laptops/Dell XPS 14 img1.jpg" alt="Dell XPS 14">
+          <span class="brand-tag">Dell</span>
+          <h3>Dell XPS 14</h3>
+          <p class="price">$38,999 MXN</p>
+          <div class="card-actions">
+            <button type="button" class="btn-detail" onclick="openModal('modal-4')">Ver Detalles</button>
+            <button type="button" class="btn-buy">Comprar</button>
+          </div>
+        </div>
+
+        <!-- DISPOSITIVO 5 -->
+        <div class="device-card" data-id="zephyrusg16" data-name="ASUS ROG Zephyrus G16" data-brand="ASUS" data-price="46999" data-img="laptops/ASUS ROG Zephyrus G16 img1.jpg" data-modal="modal-5">
+          <button type="button" class="btn-fav" data-id="zephyrusg16" data-name="ASUS ROG Zephyrus G16" aria-label="Agregar a favoritos">🤍</button>
+          <img class="cover-img" src="laptops/ASUS ROG Zephyrus G16 img1.jpg" alt="ASUS ROG Zephyrus G16">
+          <span class="brand-tag">ASUS</span>
+          <h3>ASUS ROG Zephyrus G16</h3>
+          <p class="price">$46,999 MXN</p>
+          <div class="card-actions">
+            <button type="button" class="btn-detail" onclick="openModal('modal-5')">Ver Detalles</button>
+            <button type="button" class="btn-buy">Comprar</button>
+          </div>
+        </div>
+
+        <!-- DISPOSITIVO 6 -->
+        <div class="device-card" data-id="hpspectre14" data-name="HP Spectre x360 14" data-brand="HP" data-price="32999" data-img="laptops/HP Spectre x360 14 img1.jpg" data-modal="modal-6">
+          <button type="button" class="btn-fav" data-id="hpspectre14" data-name="HP Spectre x360 14" aria-label="Agregar a favoritos">🤍</button>
+          <img class="cover-img" src="laptops/HP Spectre x360 14 img1.jpg" alt="HP Spectre x360 14">
+          <span class="brand-tag">HP</span>
+          <h3>HP Spectre x360 14</h3>
+          <p class="price">$32,999 MXN</p>
+          <div class="card-actions">
+            <button type="button" class="btn-detail" onclick="openModal('modal-6')">Ver Detalles</button>
+            <button type="button" class="btn-buy">Comprar</button>
+          </div>
+        </div>
+
+        <!-- DISPOSITIVO 7 -->
+        <div class="device-card" data-id="razerblade16" data-name="Razer Blade 16" data-brand="Razer" data-price="74999" data-img="laptops/Razer Blade 16 img1.jpg" data-modal="modal-7">
+          <button type="button" class="btn-fav" data-id="razerblade16" data-name="Razer Blade 16" aria-label="Agregar a favoritos">🤍</button>
+          <img class="cover-img" src="laptops/Razer Blade 16 img1.jpg" alt="Razer Blade 16">
+          <span class="brand-tag">Razer</span>
+          <h3>Razer Blade 16</h3>
+          <p class="price">$74,999 MXN</p>
+          <div class="card-actions">
+            <button type="button" class="btn-detail" onclick="openModal('modal-7')">Ver Detalles</button>
+            <button type="button" class="btn-buy">Comprar</button>
+          </div>
+        </div>
+
+        <!-- DISPOSITIVO 8 -->
+        <div class="device-card" data-id="surface7" data-name="Surface Laptop 7" data-brand="Microsoft" data-price="28999" data-img="laptops/Surface Laptop 7 img1.jpg" data-modal="modal-8">
+          <button type="button" class="btn-fav" data-id="surface7" data-name="Surface Laptop 7" aria-label="Agregar a favoritos">🤍</button>
+          <img class="cover-img" src="laptops/Surface Laptop 7 img1.jpg" alt="Microsoft Surface Laptop 7">
+          <span class="brand-tag">Microsoft</span>
+          <h3>Surface Laptop 7</h3>
+          <p class="price">$28,999 MXN</p>
+          <div class="card-actions">
+            <button type="button" class="btn-detail" onclick="openModal('modal-8')">Ver Detalles</button>
+            <button type="button" class="btn-buy">Comprar</button>
+          </div>
+        </div>
+
+        <!-- DISPOSITIVO 9 -->
+        <div class="device-card" data-id="predator18" data-name="Acer Predator Helios 18" data-brand="Acer" data-price="62999" data-img="laptops/Acer Predator Helios 18 img1.jpg" data-modal="modal-9">
+          <button type="button" class="btn-fav" data-id="predator18" data-name="Acer Predator Helios 18" aria-label="Agregar a favoritos">🤍</button>
+          <img class="cover-img" src="laptops/Acer Predator Helios 18 img1.jpg" alt="Acer Predator Helios 18">
+          <span class="brand-tag">Acer</span>
+          <h3>Acer Predator Helios 18</h3>
+          <p class="price">$62,999 MXN</p>
+          <div class="card-actions">
+            <button type="button" class="btn-detail" onclick="openModal('modal-9')">Ver Detalles</button>
+            <button type="button" class="btn-buy">Comprar</button>
+          </div>
+        </div>
+
+        <!-- DISPOSITIVO 10 -->
+        <div class="device-card" data-id="msistealth16" data-name="MSI Stealth 16 Studio" data-brand="MSI" data-price="41999" data-img="laptops/MSI Stealth 16 Studio img1.jpg" data-modal="modal-10">
+          <button type="button" class="btn-fav" data-id="msistealth16" data-name="MSI Stealth 16 Studio" aria-label="Agregar a favoritos">🤍</button>
+          <img class="cover-img" src="laptops/MSI Stealth 16 Studio img1.jpg" alt="MSI Stealth 16 Studio">
+          <span class="brand-tag">MSI</span>
+          <h3>MSI Stealth 16 Studio</h3>
+          <p class="price">$41,999 MXN</p>
+          <div class="card-actions">
+            <button type="button" class="btn-detail" onclick="openModal('modal-10')">Ver Detalles</button>
+            <button type="button" class="btn-buy">Comprar</button>
+          </div>
+        </div>
+
+        <!-- DISPOSITIVO 11 -->
+        <div class="device-card" data-id="aorus15" data-name="Gigabyte AORUS 15" data-brand="Gigabyte" data-price="34999" data-img="laptops/Gigabyte AORUS 15 img1.jpg" data-modal="modal-11">
+          <button type="button" class="btn-fav" data-id="aorus15" data-name="Gigabyte AORUS 15" aria-label="Agregar a favoritos">🤍</button>
+          <img class="cover-img" src="laptops/Gigabyte AORUS 15 img1.jpg" alt="Gigabyte AORUS 15">
+          <span class="brand-tag">Gigabyte</span>
+          <h3>Gigabyte AORUS 15</h3>
+          <p class="price">$34,999 MXN</p>
+          <div class="card-actions">
+            <button type="button" class="btn-detail" onclick="openModal('modal-11')">Ver Detalles</button>
+            <button type="button" class="btn-buy">Comprar</button>
+          </div>
+        </div>
+
+        <!-- DISPOSITIVO 12 -->
+        <div class="device-card" data-id="thinkpadx1" data-name="ThinkPad X1 Carbon Gen 13" data-brand="Lenovo" data-price="45999" data-img="laptops/ThinkPad X1 Carbon Gen 13 img1.jpg" data-modal="modal-12">
+          <button type="button" class="btn-fav" data-id="thinkpadx1" data-name="ThinkPad X1 Carbon Gen 13" aria-label="Agregar a favoritos">🤍</button>
+          <img class="cover-img" src="laptops/ThinkPad X1 Carbon Gen 13 img1.jpg" alt="Lenovo ThinkPad X1 Carbon">
+          <span class="brand-tag">Lenovo</span>
+          <h3>ThinkPad X1 Carbon Gen 13</h3>
+          <p class="price">$45,999 MXN</p>
+          <div class="card-actions">
+            <button type="button" class="btn-detail" onclick="openModal('modal-12')">Ver Detalles</button>
+            <button type="button" class="btn-buy">Comprar</button>
+          </div>
+        </div>
+
+        <!-- DISPOSITIVO 13 -->
+        <div class="device-card" data-id="alienwarem16" data-name="Alienware m16 R2" data-brand="Dell" data-price="49999" data-img="laptops/Alienware m16 R2 img2.jpg" data-modal="modal-13">
+          <button type="button" class="btn-fav" data-id="alienwarem16" data-name="Alienware m16 R2" aria-label="Agregar a favoritos">🤍</button>
+          <img class="cover-img" src="laptops/Alienware m16 R2 img2.jpg" alt="Alienware m16 R2">
+          <span class="brand-tag">Dell</span>
+          <h3>Alienware m16 R2</h3>
+          <p class="price">$49,999 MXN</p>
+          <div class="card-actions">
+            <button type="button" class="btn-detail" onclick="openModal('modal-13')">Ver Detalles</button>
+            <button type="button" class="btn-buy">Comprar</button>
+          </div>
+        </div>
+
+        <!-- DISPOSITIVO 14 -->
+        <div class="device-card" data-id="hpomen14" data-name="HP OMEN Transcend 14" data-brand="HP" data-price="36999" data-img="laptops/HP OMEN Transcend 14 img1.jpg" data-modal="modal-14">
+          <button type="button" class="btn-fav" data-id="hpomen14" data-name="HP OMEN Transcend 14" aria-label="Agregar a favoritos">🤍</button>
+          <img class="cover-img" src="laptops/HP OMEN Transcend 14 img1.jpg" alt="HP OMEN Transcend 14">
+          <span class="brand-tag">HP</span>
+          <h3>HP OMEN Transcend 14</h3>
+          <p class="price">$36,999 MXN</p>
+          <div class="card-actions">
+            <button type="button" class="btn-detail" onclick="openModal('modal-14')">Ver Detalles</button>
+            <button type="button" class="btn-buy">Comprar</button>
+          </div>
+        </div>
+
+        <!-- DISPOSITIVO 15 -->
+        <div class="device-card" data-id="framework16" data-name="Framework Laptop 16" data-brand="Framework" data-price="39999" data-img="laptops/Framework Laptop 16 img1.jpg" data-modal="modal-15">
+          <button type="button" class="btn-fav" data-id="framework16" data-name="Framework Laptop 16" aria-label="Agregar a favoritos">🤍</button>
+          <img class="cover-img" src="laptops/Framework Laptop 16 img1.jpg" alt="Framework Laptop 16">
+          <span class="brand-tag">Framework</span>
+          <h3>Framework Laptop 16</h3>
+          <p class="price">$39,999 MXN</p>
+          <div class="card-actions">
+            <button type="button" class="btn-detail" onclick="openModal('modal-15')">Ver Detalles</button>
+            <button type="button" class="btn-buy">Comprar</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+  
+  <!-- ==================== VENTANAS MODALES ==================== -->
+
+  <!-- MODAL 1 -->
+  <div id="modal-1" class="modal-overlay" onclick="closeModalOnOutsideClick(event, 'modal-1')">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal('modal-1')">&times;</button>
+      <div class="modal-body">
+        <div class="modal-gallery">
+          <div class="main-img-wrap"><img id="main-lap1" src="laptops/MacBook Pro 16 img1.webp" alt="Vista Principal"></div>
+          <div class="thumbs-wrap">
+            <img class="thumb-img active" src="laptops/MacBook Pro 16 img1.webp" onclick="swapImage(this, 'main-lap1')">
+            <img class="thumb-img" src="laptops/MacBook Pro 16 img2.jpg" onclick="swapImage(this, 'main-lap1')">
+            <img class="thumb-img" src="laptops/MacBook Pro 16 img3.jpg" onclick="swapImage(this, 'main-lap1')">
+          </div>
+        </div>
+        <div class="modal-info">
+          <h2>Apple MacBook Pro 16" (M4 Max)</h2>
+          <p>La estación de trabajo definitiva para creativos, edición de video 8K y renderizado 3D con una eficiencia energética insuperable.</p>
+          <ul class="specs-list">
+            <li><strong>Pantalla:</strong> 16.2" Liquid Retina XDR, ProMotion 120Hz.</li>
+            <li><strong>Procesador:</strong> Apple M4 Max (CPU 16 núcleos, GPU 40 núcleos).</li>
+            <li><strong>Memoria / Almacenamiento:</strong> 48GB Memoria Unificada / 1TB SSD.</li>
+            <li><strong>Gráficos:</strong> Integrados en el chip M4 Max.</li>
+            <li><strong>Batería:</strong> 100 Wh (hasta 22 horas de autonomía).</li>
+            <li><strong>Sistema:</strong> macOS 16.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2 -->
+  <div id="modal-2" class="modal-overlay" onclick="closeModalOnOutsideClick(event, 'modal-2')">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal('modal-2')">&times;</button>
+      <div class="modal-body">
+        <div class="modal-gallery">
+          <div class="main-img-wrap"><img id="main-lap2" src="laptops/ASUS TUF Gaming F16 img1.jpg" alt="Vista Principal"></div>
+          <div class="thumbs-wrap">
+            <img class="thumb-img active" src="laptops/ASUS TUF Gaming F16 img1.jpg" onclick="swapImage(this, 'main-lap2')">
+            <img class="thumb-img" src="laptops/ASUS TUF Gaming F16 img2.jpg" onclick="swapImage(this, 'main-lap2')">
+            <img class="thumb-img" src="laptops/ASUS TUF Gaming F16 img3.jpg" onclick="swapImage(this, 'main-lap2')">
+          </div>
+        </div>
+        <div class="modal-info">
+          <h2>ASUS TUF Gaming F16 (FX608JH)</h2>
+          <p>Equipo todoterreno con certificación de grado militar. Rendimiento brutal para programación pesada, máquinas virtuales y gaming competitivo sin que se disparen las temperaturas.</p>
+          <ul class="specs-list">
+            <li><strong>Pantalla:</strong> 16" FHD+ (1920x1200), 165Hz, 100% sRGB.</li>
+            <li><strong>Procesador:</strong> Intel Core i5-13450HX.</li>
+            <li><strong>Memoria / Almacenamiento:</strong> 16GB RAM DDR5 / 512GB SSD NVMe PCIe 4.0.</li>
+            <li><strong>Gráficos:</strong> NVIDIA GeForce RTX 5050 Mobile.</li>
+            <li><strong>Batería:</strong> 90 Wh (con carga rápida).</li>
+            <li><strong>Sistema:</strong> Windows 11 Home.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3 -->
+  <div id="modal-3" class="modal-overlay" onclick="closeModalOnOutsideClick(event, 'modal-3')">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal('modal-3')">&times;</button>
+      <div class="modal-body">
+        <div class="modal-gallery">
+          <div class="main-img-wrap"><img id="main-lap3" src="laptops/Lenovo Legion Pro 7i img1.jpg" alt="Vista Principal"></div>
+          <div class="thumbs-wrap">
+            <img class="thumb-img active" src="laptops/Lenovo Legion Pro 7i img1.jpg" onclick="swapImage(this, 'main-lap3')">
+            <img class="thumb-img" src="laptops/Lenovo Legion Pro 7i img2.jpg" onclick="swapImage(this, 'main-lap3')">
+            <img class="thumb-img" src="laptops/Lenovo Legion Pro 7i img3.jpg" onclick="swapImage(this, 'main-lap3')">
+          </div>
+        </div>
+        <div class="modal-info">
+          <h2>Lenovo Legion Pro 7i</h2>
+          <p>Máquina entusiasta con refrigeración por cámara de vapor y chip de IA dedicado para maximizar los FPS en tiempo real.</p>
+          <ul class="specs-list">
+            <li><strong>Pantalla:</strong> 16" WQXGA (2560x1600) IPS, 240Hz, HDR 400.</li>
+            <li><strong>Procesador:</strong> Intel Core i9-14900HX.</li>
+            <li><strong>Memoria / Almacenamiento:</strong> 32GB RAM DDR5 / 2TB SSD PCIe 4.0.</li>
+            <li><strong>Gráficos:</strong> NVIDIA GeForce RTX 4080 12GB GDDR6 (175W TGP).</li>
+            <li><strong>Batería:</strong> 99.9 Wh.</li>
+            <li><strong>Sistema:</strong> Windows 11 Pro.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4 -->
+  <div id="modal-4" class="modal-overlay" onclick="closeModalOnOutsideClick(event, 'modal-4')">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal('modal-4')">&times;</button>
+      <div class="modal-body">
+        <div class="modal-gallery">
+          <div class="main-img-wrap"><img id="main-lap4" src="laptops/Dell XPS 14 img1.jpg" alt="Vista Principal"></div>
+          <div class="thumbs-wrap">
+            <img class="thumb-img active" src="laptops/Dell XPS 14 img1.jpg" onclick="swapImage(this, 'main-lap4')">
+            <img class="thumb-img" src="laptops/Dell XPS 14 img2.jpg" onclick="swapImage(this, 'main-lap4')">
+            <img class="thumb-img" src="laptops/Dell XPS 14 img3.jpg" onclick="swapImage(this, 'main-lap4')">
+          </div>
+        </div>
+        <div class="modal-info">
+          <h2>Dell XPS 14</h2>
+          <p>La combinación perfecta entre portabilidad ultraligera y potencia premium, con un diseño minimalista de aluminio mecanizado y teclado invisible.</p>
+          <ul class="specs-list">
+            <li><strong>Pantalla:</strong> 14.5" OLED 3.2K, 120Hz táctil.</li>
+            <li><strong>Procesador:</strong> Intel Core Ultra 7 155H.</li>
+            <li><strong>Memoria / Almacenamiento:</strong> 32GB LPDDR5x / 1TB SSD.</li>
+            <li><strong>Gráficos:</strong> NVIDIA GeForce RTX 4050 6GB.</li>
+            <li><strong>Batería:</strong> 69.5 Wh.</li>
+            <li><strong>Sistema:</strong> Windows 11 Pro.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5 -->
+  <div id="modal-5" class="modal-overlay" onclick="closeModalOnOutsideClick(event, 'modal-5')">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal('modal-5')">&times;</button>
+      <div class="modal-body">
+        <div class="modal-gallery">
+          <div class="main-img-wrap"><img id="main-lap5" src="laptops/ASUS ROG Zephyrus G16 img1.jpg" alt="Vista Principal"></div>
+          <div class="thumbs-wrap">
+            <img class="thumb-img active" src="laptops/ASUS ROG Zephyrus G16 img1.jpg" onclick="swapImage(this, 'main-lap5')">
+            <img class="thumb-img" src="laptops/ASUS ROG Zephyrus G16 img2.jpg" onclick="swapImage(this, 'main-lap5')">
+            <img class="thumb-img" src="laptops/ASUS ROG Zephyrus G16 img3.jpg" onclick="swapImage(this, 'main-lap5')">
+          </div>
+        </div>
+        <div class="modal-info">
+          <h2>ASUS ROG Zephyrus G16</h2>
+          <p>Chasis de aluminio CNC ultrafino que esconde un rendimiento brutal, ideal para creadores de contenido que también son gamers empedernidos.</p>
+          <ul class="specs-list">
+            <li><strong>Pantalla:</strong> 16" ROG Nebula Display OLED 2.5K, 240Hz, 0.2ms.</li>
+            <li><strong>Procesador:</strong> Intel Core Ultra 9 185H.</li>
+            <li><strong>Memoria / Almacenamiento:</strong> 32GB LPDDR5X / 2TB SSD.</li>
+            <li><strong>Gráficos:</strong> NVIDIA GeForce RTX 4070 8GB GDDR6.</li>
+            <li><strong>Batería:</strong> 90 Wh.</li>
+            <li><strong>Sistema:</strong> Windows 11 Pro.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 6 -->
+  <div id="modal-6" class="modal-overlay" onclick="closeModalOnOutsideClick(event, 'modal-6')">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal('modal-6')">&times;</button>
+      <div class="modal-body">
+        <div class="modal-gallery">
+          <div class="main-img-wrap"><img id="main-lap6" src="laptops/HP Spectre x360 14 img1.jpg" alt="Vista Principal"></div>
+          <div class="thumbs-wrap">
+            <img class="thumb-img active" src="laptops/HP Spectre x360 14 img1.jpg" onclick="swapImage(this, 'main-lap6')">
+            <img class="thumb-img" src="laptops/HP Spectre x360 14 img2.jpg" onclick="swapImage(this, 'main-lap6')">
+            <img class="thumb-img" src="laptops/HP Spectre x360 14 img3.jpg" onclick="swapImage(this, 'main-lap6')">
+          </div>
+        </div>
+        <div class="modal-info">
+          <h2>HP Spectre x360 14</h2>
+          <p>Convertible 2 en 1 premium con diseño elegante, lápiz óptico incluido y cámara de 9MP con IA para videollamadas perfectas.</p>
+          <ul class="specs-list">
+            <li><strong>Pantalla:</strong> 14" OLED 2.8K, 120Hz, táctil.</li>
+            <li><strong>Procesador:</strong> Intel Core Ultra 7 155H.</li>
+            <li><strong>Memoria / Almacenamiento:</strong> 16GB LPDDR5x / 1TB SSD NVMe.</li>
+            <li><strong>Gráficos:</strong> Intel Arc Graphics integrados.</li>
+            <li><strong>Batería:</strong> 68 Wh.</li>
+            <li><strong>Sistema:</strong> Windows 11 Home.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 7 -->
+  <div id="modal-7" class="modal-overlay" onclick="closeModalOnOutsideClick(event, 'modal-7')">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal('modal-7')">&times;</button>
+      <div class="modal-body">
+        <div class="modal-gallery">
+          <div class="main-img-wrap"><img id="main-lap7" src="laptops/Razer Blade 16 img1.jpg" alt="Vista Principal"></div>
+          <div class="thumbs-wrap">
+            <img class="thumb-img active" src="laptops/Razer Blade 16 img1.jpg" onclick="swapImage(this, 'main-lap7')">
+            <img class="thumb-img" src="laptops/Razer Blade 16 img2.jpg" onclick="swapImage(this, 'main-lap7')">
+            <img class="thumb-img" src="laptops/Razer Blade 16 img3.jpg" onclick="swapImage(this, 'main-lap7')">
+          </div>
+        </div>
+        <div class="modal-info">
+          <h2>Razer Blade 16</h2>
+          <p>La cima del lujo en gaming. Pantalla dual-mode única en el mundo que cambia físicamente entre 4K 120Hz y FHD 240Hz.</p>
+          <ul class="specs-list">
+            <li><strong>Pantalla:</strong> 16" Dual-Mode Mini-LED (UHD+ 120Hz / FHD+ 240Hz).</li>
+            <li><strong>Procesador:</strong> Intel Core i9-14900HX.</li>
+            <li><strong>Memoria / Almacenamiento:</strong> 32GB RAM DDR5 / 2TB SSD PCIe 4.0.</li>
+            <li><strong>Gráficos:</strong> NVIDIA GeForce RTX 4090 16GB (175W).</li>
+            <li><strong>Batería:</strong> 95.2 Wh.</li>
+            <li><strong>Sistema:</strong> Windows 11 Pro.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 8 -->
+  <div id="modal-8" class="modal-overlay" onclick="closeModalOnOutsideClick(event, 'modal-8')">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal('modal-8')">&times;</button>
+      <div class="modal-body">
+        <div class="modal-gallery">
+          <div class="main-img-wrap"><img id="main-lap8" src="laptops/Surface Laptop 7 img1.jpg" alt="Vista Principal"></div>
+          <div class="thumbs-wrap">
+            <img class="thumb-img active" src="laptops/Surface Laptop 7 img1.jpg" onclick="swapImage(this, 'main-lap8')">
+            <img class="thumb-img" src="laptops/Surface Laptop 7 img2.jpg" onclick="swapImage(this, 'main-lap8')">
+            <img class="thumb-img" src="laptops/Surface Laptop 7 img3.jpg" onclick="swapImage(this, 'main-lap8')">
+          </div>
+        </div>
+        <div class="modal-info">
+          <h2>Surface Laptop 7</h2>
+          <p>La visión pura de Windows impulsada por arquitectura ARM, ofreciendo una autonomía legendaria y rendimiento fluido y silencioso para el día a día.</p>
+          <ul class="specs-list">
+            <li><strong>Pantalla:</strong> 13.8" PixelSense Flow, 120Hz táctil.</li>
+            <li><strong>Procesador:</strong> Snapdragon X Elite (12 núcleos).</li>
+            <li><strong>Memoria / Almacenamiento:</strong> 16GB LPDDR5x / 512GB SSD Gen 4.</li>
+            <li><strong>Gráficos:</strong> Qualcomm Adreno integrados + NPU Hexagon.</li>
+            <li><strong>Batería:</strong> 54 Wh (Hasta 20 horas de video).</li>
+            <li><strong>Sistema:</strong> Windows 11 Home (Copilot+ PC).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 9 -->
+  <div id="modal-9" class="modal-overlay" onclick="closeModalOnOutsideClick(event, 'modal-9')">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal('modal-9')">&times;</button>
+      <div class="modal-body">
+        <div class="modal-gallery">
+          <div class="main-img-wrap"><img id="main-lap9" src="laptops/Acer Predator Helios 18 img1.jpg" alt="Vista Principal"></div>
+          <div class="thumbs-wrap">
+            <img class="thumb-img active" src="laptops/Acer Predator Helios 18 img1.jpg" onclick="swapImage(this, 'main-lap9')">
+            <img class="thumb-img" src="laptops/Acer Predator Helios 18 img2.jpg" onclick="swapImage(this, 'main-lap9')">
+            <img class="thumb-img" src="laptops/Acer Predator Helios 18 img3.jpg" onclick="swapImage(this, 'main-lap9')">
+          </div>
+        </div>
+        <div class="modal-info">
+          <h2>Acer Predator Helios 18</h2>
+          <p>Un monstruo de escritorio en formato portátil, con un panel inmersivo de 18 pulgadas, teclados MagKey 3.0 intercambiables y ventiladores Aeroblade 3D.</p>
+          <ul class="specs-list">
+            <li><strong>Pantalla:</strong> 18" WQXGA Mini-LED, 250Hz, 1000 nits.</li>
+            <li><strong>Procesador:</strong> Intel Core i9-14900HX.</li>
+            <li><strong>Memoria / Almacenamiento:</strong> 32GB RAM DDR5 / 2TB SSD en RAID 0.</li>
+            <li><strong>Gráficos:</strong> NVIDIA GeForce RTX 4080 12GB.</li>
+            <li><strong>Batería:</strong> 90 Wh.</li>
+            <li><strong>Sistema:</strong> Windows 11 Home.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 10 -->
+  <div id="modal-10" class="modal-overlay" onclick="closeModalOnOutsideClick(event, 'modal-10')">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal('modal-10')">&times;</button>
+      <div class="modal-body">
+        <div class="modal-gallery">
+          <div class="main-img-wrap"><img id="main-lap10" src="laptops/MSI Stealth 16 Studio img1.jpg" alt="Vista Principal"></div>
+          <div class="thumbs-wrap">
+            <img class="thumb-img active" src="laptops/MSI Stealth 16 Studio img1.jpg" onclick="swapImage(this, 'main-lap10')">
+            <img class="thumb-img" src="laptops/MSI Stealth 16 Studio img2.jpg" onclick="swapImage(this, 'main-lap10')">
+            <img class="thumb-img" src="laptops/MSI Stealth 16 Studio img3.jpg" onclick="swapImage(this, 'main-lap10')">
+          </div>
+        </div>
+        <div class="modal-info">
+          <h2>MSI Stealth 16 Studio</h2>
+          <p>Estética discreta de magnesio-aluminio para la oficina, potencia gráfica de sobra para renderizar en Unreal Engine o jugar Triple A en casa.</p>
+          <ul class="specs-list">
+            <li><strong>Pantalla:</strong> 16" UHD+ (3840x2400) IPS, 120Hz, 100% DCI-P3.</li>
+            <li><strong>Procesador:</strong> Intel Core i9-13900H.</li>
+            <li><strong>Memoria / Almacenamiento:</strong> 32GB DDR5 / 1TB NVMe Gen4.</li>
+            <li><strong>Gráficos:</strong> NVIDIA GeForce RTX 4070 8GB Studio.</li>
+            <li><strong>Batería:</strong> 99.9 Wh.</li>
+            <li><strong>Sistema:</strong> Windows 11 Pro.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 11 -->
+  <div id="modal-11" class="modal-overlay" onclick="closeModalOnOutsideClick(event, 'modal-11')">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal('modal-11')">&times;</button>
+      <div class="modal-body">
+        <div class="modal-gallery">
+          <div class="main-img-wrap"><img id="main-lap11" src="laptops/Gigabyte AORUS 15 img1.jpg" alt="Vista Principal"></div>
+          <div class="thumbs-wrap">
+            <img class="thumb-img active" src="laptops/Gigabyte AORUS 15 img1.jpg" onclick="swapImage(this, 'main-lap11')">
+            <img class="thumb-img" src="laptops/Gigabyte AORUS 15 img2.jpg" onclick="swapImage(this, 'main-lap11')">
+            <img class="thumb-img" src="laptops/Gigabyte AORUS 15 img3.jpg" onclick="swapImage(this, 'main-lap11')">
+          </div>
+        </div>
+        <div class="modal-info">
+          <h2>Gigabyte AORUS 15</h2>
+          <p>Portátil para e-sports puro y duro, calibrado de fábrica, con tecnología WINDFORCE Infinity para mantener las temperaturas a raya bajo estrés.</p>
+          <ul class="specs-list">
+            <li><strong>Pantalla:</strong> 15.6" QHD (2560x1440), 165Hz.</li>
+            <li><strong>Procesador:</strong> Intel Core i7-13700H.</li>
+            <li><strong>Memoria / Almacenamiento:</strong> 16GB RAM DDR5 / 1TB SSD.</li>
+            <li><strong>Gráficos:</strong> NVIDIA GeForce RTX 4060 8GB (140W).</li>
+            <li><strong>Batería:</strong> 99 Wh.</li>
+            <li><strong>Sistema:</strong> Windows 11 Home.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 12 -->
+  <div id="modal-12" class="modal-overlay" onclick="closeModalOnOutsideClick(event, 'modal-12')">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal('modal-12')">&times;</button>
+      <div class="modal-body">
+        <div class="modal-gallery">
+          <div class="main-img-wrap"><img id="main-lap12" src="laptops/ThinkPad X1 Carbon Gen 13 img1.jpg" alt="Vista Principal"></div>
+          <div class="thumbs-wrap">
+            <img class="thumb-img active" src="laptops/ThinkPad X1 Carbon Gen 13 img1.jpg" onclick="swapImage(this, 'main-lap12')">
+            <img class="thumb-img" src="laptops/ThinkPad X1 Carbon Gen 13 img2.jpg" onclick="swapImage(this, 'main-lap12')">
+            <img class="thumb-img" src="laptops/ThinkPad X1 Carbon Gen 13 img3.jpg" onclick="swapImage(this, 'main-lap12')">
+          </div>
+        </div>
+        <div class="modal-info">
+          <h2>ThinkPad X1 Carbon Gen 13</h2>
+          <p>El estándar de oro en el mundo corporativo. Ultraligero, chasis de fibra de carbono irrompible y el mejor teclado de la industria.</p>
+          <ul class="specs-list">
+            <li><strong>Pantalla:</strong> 14" WUXGA OLED, 120Hz, antirreflejo.</li>
+            <li><strong>Procesador:</strong> Intel Core Ultra 7 155U (vPro).</li>
+            <li><strong>Memoria / Almacenamiento:</strong> 32GB LPDDR5x / 1TB PCIe 4.0 Opal 2.0.</li>
+            <li><strong>Gráficos:</strong> Intel Graphics integrados.</li>
+            <li><strong>Batería:</strong> 57 Wh.</li>
+            <li><strong>Sistema:</strong> Windows 11 Pro.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 13 -->
+  <div id="modal-13" class="modal-overlay" onclick="closeModalOnOutsideClick(event, 'modal-13')">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal('modal-13')">&times;</button>
+      <div class="modal-body">
+        <div class="modal-gallery">
+          <div class="main-img-wrap"><img id="main-lap13" src="laptops/Alienware m16 R2 img1.jpg" alt="Vista Principal"></div>
+          <div class="thumbs-wrap">
+            <img class="thumb-img active" src="laptops/Alienware m16 R2 img1.jpg" onclick="swapImage(this, 'main-lap13')">
+            <img class="thumb-img" src="laptops/Alienware m16 R2 img2.jpg" onclick="swapImage(this, 'main-lap13')">
+            <img class="thumb-img" src="laptops/Alienware m16 R2 img3.jpg" onclick="swapImage(this, 'main-lap13')">
+          </div>
+        </div>
+        <div class="modal-info">
+          <h2>Alienware m16 R2</h2>
+          <p>Rediseñada desde cero para ser un 15% más pequeña sin sacrificar potencia, incluye el nuevo modo 'Stealth' para llevarla a la universidad sin parecer una nave espacial.</p>
+          <ul class="specs-list">
+            <li><strong>Pantalla:</strong> 16" QHD+ (2560x1600), 240Hz, G-SYNC.</li>
+            <li><strong>Procesador:</strong> Intel Core Ultra 9 185H.</li>
+            <li><strong>Memoria / Almacenamiento:</strong> 32GB DDR5 / 1TB SSD.</li>
+            <li><strong>Gráficos:</strong> NVIDIA GeForce RTX 4070 8GB GDDR6.</li>
+            <li><strong>Batería:</strong> 90 Wh.</li>
+            <li><strong>Sistema:</strong> Windows 11 Home.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 14 -->
+  <div id="modal-14" class="modal-overlay" onclick="closeModalOnOutsideClick(event, 'modal-14')">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal('modal-14')">&times;</button>
+      <div class="modal-body">
+        <div class="modal-gallery">
+          <div class="main-img-wrap"><img id="main-lap14" src="laptops/HP OMEN Transcend 14 img1.jpg" alt="Vista Principal"></div>
+          <div class="thumbs-wrap">
+            <img class="thumb-img active" src="laptops/HP OMEN Transcend 14 img1.jpg" onclick="swapImage(this, 'main-lap14')">
+            <img class="thumb-img" src="laptops/HP OMEN Transcend 14 img2.jpg" onclick="swapImage(this, 'main-lap14')">
+            <img class="thumb-img" src="laptops/HP OMEN Transcend 14 img3.jpg" onclick="swapImage(this, 'main-lap14')">
+          </div>
+        </div>
+        <div class="modal-info">
+          <h2>HP OMEN Transcend 14</h2>
+          <p>La laptop gamer de 14 pulgadas más ligera del mundo. Con audio ajustado por HyperX, chasis premium y pantalla de precisión de color insana.</p>
+          <ul class="specs-list">
+            <li><strong>Pantalla:</strong> 14" OLED 2.8K, 120Hz (IMAX Enhanced).</li>
+            <li><strong>Procesador:</strong> Intel Core Ultra 7 155H.</li>
+            <li><strong>Memoria / Almacenamiento:</strong> 16GB LPDDR5x / 1TB SSD.</li>
+            <li><strong>Gráficos:</strong> NVIDIA GeForce RTX 4060 8GB.</li>
+            <li><strong>Batería:</strong> 71 Wh (Carga Tipo-C).</li>
+            <li><strong>Sistema:</strong> Windows 11 Home.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 15 -->
+  <div id="modal-15" class="modal-overlay" onclick="closeModalOnOutsideClick(event, 'modal-15')">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal('modal-15')">&times;</button>
+      <div class="modal-body">
+        <div class="modal-gallery">
+          <div class="main-img-wrap"><img id="main-lap15" src="laptops/Framework Laptop 16 img1.jpg" alt="Vista Principal"></div>
+          <div class="thumbs-wrap">
+            <img class="thumb-img active" src="laptops/Framework Laptop 16 img1.jpg" onclick="swapImage(this, 'main-lap15')">
+            <img class="thumb-img" src="laptops/Framework Laptop 16 img2.jpg" onclick="swapImage(this, 'main-lap15')">
+            <img class="thumb-img" src="laptops/Framework Laptop 16 img3.jpg" onclick="swapImage(this, 'main-lap15')">
+          </div>
+        </div>
+        <div class="modal-info">
+          <h2>Framework Laptop 16</h2>
+          <p>La laptop modular definitiva para los que aman trastear. Puedes actualizar la tarjeta gráfica tú mismo, cambiar los puertos y el teclado como piezas de Lego.</p>
+          <ul class="specs-list">
+            <li><strong>Pantalla:</strong> 16" WQXGA (2560x1600), 165Hz.</li>
+            <li><strong>Procesador:</strong> AMD Ryzen 9 7940HS.</li>
+            <li><strong>Memoria / Almacenamiento:</strong> 32GB DDR5 / 2TB WD_BLACK SN850X.</li>
+            <li><strong>Gráficos:</strong> Módulo intercambiable Radeon RX 7700S 8GB.</li>
+            <li><strong>Batería:</strong> 85 Wh.</li>
+            <li><strong>Sistema:</strong> Windows 11 Pro / Ubuntu Linux compatible.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 TechZone</p>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    function openModal(modalId) {
+      document.getElementById(modalId).classList.add('active');
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove('active');
+    }
+
+    function closeModalOnOutsideClick(event, modalId) {
+      if (event.target.classList.contains('modal-overlay')) {
+        closeModal(modalId);
+      }
+    }
+
+    function swapImage(thumbElement, mainImgId) {
+      const mainImg = document.getElementById(mainImgId);
+      mainImg.src = thumbElement.src;
+
+      const parentThumbs = thumbElement.parentElement.querySelectorAll('.thumb-img');
+      parentThumbs.forEach(thumb => thumb.classList.remove('active'));
+
+      thumbElement.classList.add('active');
+    }
+  </script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

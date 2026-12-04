@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comparaciones - TechZone</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <h1><a href="index.html">TechZone</a></h1>
+      <nav>
+        <a href="index.html">Inicio</a>
+        <a href="celulares.html">Celulares</a>
+        <a href="laptops.html">Laptops</a>
+        <a href="comparaciones.html" class="active">Comparaciones</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="header-btn" id="theme-toggle-btn" aria-label="Cambiar tema">🌙 Oscuro</button>
+        <button type="button" class="header-btn cart-btn" id="cart-open-btn" aria-label="Abrir carrito">
+          🛒 Carrito (<span class="cart-count">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Comparación de Dispositivos</h2>
+      <p>Selecciona dos dispositivos de las listas para comparar sus características principales.</p>
+
+      <div class="compare-container">
+        
+        <!-- COLUMNA 1 -->
+        <div class="compare-col" id="col1">
+          <select class="compare-select" id="select-col1" onchange="updateCompare('col1', this.value)">
+            <option value="">Selecciona un dispositivo...</option>
+            <optgroup label="Celulares">
+              <option value="s26ultra" selected>Samsung Galaxy S26 Ultra</option>
+              <option value="ip18pm">iPhone 18 Pro Max</option>
+              <option value="oneplus15">OnePlus 15</option>
+              <option value="ip17pm">iPhone 17 Pro Max</option>
+              <option value="sams25ultra">Samsung Galaxy S25 Ultra</option>
+              <option value="honor8pro">Honor Magic 8 Pro</option>
+              <option value="oppox9pro">OPPO Find X9 Pro</option>
+              <option value="oppox9ultra">OPPO Find X9 Ultra</option>
+              <option value="xiaomi17">Xiaomi 17</option>
+              <option value="sama37">Samsung Galaxy A37</option>
+              <option value="honor600pro">Honor 600 Pro</option>
+              <option value="oneplus13r">OnePlus 13R</option>
+              <option value="xiaomi15ultra">Xiaomi 15 Ultra</option>
+              <option value="nothing3">Nothing Phone (3)</option>
+              <option value="realmegt8pro">Realme GT8 Pro</option>
+            </optgroup>
+            <optgroup label="Laptops">
+              <option value="macm4">MacBook Pro 16" (M4 Max)</option>
+              <option value="asustuf">ASUS TUF Gaming F16</option>
+              <option value="legion7i">Lenovo Legion Pro 7i</option>
+              <option value="dellxps14">Dell XPS 14</option>
+              <option value="zephyrusg16">ASUS ROG Zephyrus G16</option>
+              <option value="hpspectre14">HP Spectre x360 14</option>
+              <option value="razerblade16">Razer Blade 16</option>
+              <option value="surface7">Surface Laptop 7</option>
+              <option value="predator18">Acer Predator Helios 18</option>
+              <option value="msistealth16">MSI Stealth 16 Studio</option>
+              <option value="aorus15">Gigabyte AORUS 15</option>
+              <option value="thinkpadx1">ThinkPad X1 Carbon Gen 13</option>
+              <option value="alienwarem16">Alienware m16 R2</option>
+              <option value="hpomen14">HP OMEN Transcend 14</option>
+              <option value="framework16">Framework Laptop 16</option>
+            </optgroup>
+          </select>
+          
+          <img class="compare-img" id="img-col1" src="" alt="Imagen del dispositivo">
+          <h3 id="name-col1">Dispositivo 1</h3>
+          <p class="compare-price" id="price-col1">$-</p>
+          
+          <ul class="compare-specs">
+            <li><strong>Pantalla:</strong> <span id="screen-col1">-</span></li>
+            <li><strong>Procesador:</strong> <span id="cpu-col1">-</span></li>
+            <li><strong>RAM / Almacenamiento:</strong> <span id="ram-col1">-</span></li>
+            <li><strong>Batería:</strong> <span id="bat-col1">-</span></li>
+            <li><strong>Sistema:</strong> <span id="os-col1">-</span></li>
+          </ul>
+        </div>
+
+        <!-- COLUMNA 2 -->
+        <div class="compare-col" id="col2">
+          <select class="compare-select" id="select-col2" onchange="updateCompare('col2', this.value)">
+            <option value="">Selecciona un dispositivo...</option>
+            <optgroup label="Celulares">
+              <option value="s26ultra">Samsung Galaxy S26 Ultra</option>
+              <option value="ip18pm" selected>iPhone 18 Pro Max</option>
+              <option value="oneplus15">OnePlus 15</option>
+              <option  value="ip17pm">iPhone 17 Pro Max</option>
+              <option value="sams25ultra">Samsung Galaxy S25 Ultra</option>
+              <option value="honor8pro">Honor Magic 8 Pro</option>
+              <option value="oppox9pro">OPPO Find X9 Pro</option>
+              <option value="oppox9ultra">OPPO Find X9 Ultra</option>
+              <option value="xiaomi17">Xiaomi 17</option>
+              <option value="sama37">Samsung Galaxy A37</option>
+              <option value="honor600pro">Honor 600 Pro</option>
+              <option value="oneplus13r">OnePlus 13R</option>
+              <option value="xiaomi15ultra">Xiaomi 15 Ultra</option>
+              <option value="nothing3">Nothing Phone (3)</option>
+              <option value="realmegt8pro">Realme GT8 Pro</option>
+            </optgroup>
+            <optgroup label="Laptops">
+              <option value="macm4">MacBook Pro 16" (M4 Max)</option>
+              <option value="asustuf">ASUS TUF Gaming F16</option>
+              <option value="legion7i">Lenovo Legion Pro 7i</option>
+              <option value="dellxps14">Dell XPS 14</option>
+              <option value="zephyrusg16">ASUS ROG Zephyrus G16</option>
+              <option value="hpspectre14">HP Spectre x360 14</option>
+              <option value="razerblade16">Razer Blade 16</option>
+              <option value="surface7">Surface Laptop 7</option>
+              <option value="predator18">Acer Predator Helios 18</option>
+              <option value="msistealth16">MSI Stealth 16 Studio</option>
+              <option value="aorus15">Gigabyte AORUS 15</option>
+              <option value="thinkpadx1">ThinkPad X1 Carbon Gen 13</option>
+              <option value="alienwarem16">Alienware m16 R2</option>
+              <option value="hpomen14">HP OMEN Transcend 14</option>
+              <option value="framework16">Framework Laptop 16</option>
+            </optgroup>
+          </select>
+          
+          <img class="compare-img" id="img-col2" src="" alt="Imagen del dispositivo">
+          <h3 id="name-col2">Dispositivo 2</h3>
+          <p class="compare-price" id="price-col2">$-</p>
+          
+          <ul class="compare-specs">
+            <li><strong>Pantalla:</strong> <span id="screen-col2">-</span></li>
+            <li><strong>Procesador:</strong> <span id="cpu-col2">-</span></li>
+            <li><strong>RAM / Almacenamiento:</strong> <span id="ram-col2">-</span></li>
+            <li><strong>Batería:</strong> <span id="bat-col2">-</span></li>
+            <li><strong>Sistema:</strong> <span id="os-col2">-</span></li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 TechZone</p>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    const devicesData = {
+      // Celulares
+      "s26ultra": {
+        name: "Samsung Galaxy S26 Ultra",
+        price: "$32,999 MXN",
+        img: "celulares/S26 ultra img2.jpg",
+        screen: "6.8\" AMOLED 2X, QHD, 120Hz",
+        cpu: "Snapdragon 8 Elite Gen 5",
+        ram: "12-16 GB / 256GB-1TB",
+        bat: "5,000 mAh (60W)",
+        os: "Android 16 / One UI 8.5"
+      },
+      "ip18pm": {
+        name: "iPhone 18 Pro Max",
+        price: "$30,999 MXN",
+        img: "celulares/ip 18 pro max img1.jpg",
+        screen: "6.9\" Super Retina XDR OLED, 120Hz",
+        cpu: "Apple A20 Pro (2 nm)",
+        ram: "12GB-16GB / 256GB-2TB",
+        bat: "5,100 mAh (45W)",
+        os: "iOS 20 con IA generativa"
+      },
+      "oneplus15": {
+        name: "OnePlus 15",
+        price: "$17,999 MXN",
+        img: "celulares/oneplus 15 img1.jpg",
+        screen: "6.82\" LTPO4 AMOLED 2K, 120Hz",
+        cpu: "Snapdragon 8 Elite Gen 5",
+        ram: "12GB-16GB / 256GB-1TB",
+        bat: "6,000 mAh (120W)",
+        os: "OxygenOS 16 / Android 16"
+      },
+      "ip17pm":{
+        name: "iPhone 17 Pro Max",
+        price: "$28,999 MXN",
+        img: "celulares/ip 17 pro max img1.jpg",
+        screen: "6.9\" Super Retina XDR Oled, 120hz",
+        cpu: "Apple A19 Pro (3 nm)",
+        ram: "12GB / 256GB-2-TB",
+        bat : "5,000 mAh (45W)",
+        os: "iOS 19 con IA generativa" 
+      },
+      "sams25ultra": {
+        name: "Samsung Galaxy S25 Ultra",
+        price: "$30,999 MXN",
+        img: "celulares/s25 ultra img1.jpg",
+        screen: "6.8\" AMOLED 2X, QHD+, 120hz",
+        cpu: "Snapdragon 8 Elite for Galaxy 8 (3 nm)",
+        ram: "12GB-16GB / 256GB-1TB",
+        bat: "5,000 mAh (45w)",
+        os: "Android 15 / One UI 7.1"
+      },
+      "honor8pro": {
+        name: "Honor Magic 8 Pro",
+        price: "$23,999 MXN",
+        img: "celulares/honor8pro img1.jpg",
+        screen: "6.71\" LTPO OLED, 1.5K, 120hz",
+        cpu: "Snapdragon 8 Elite Gen 5 (3 nm)",
+        ram: "12-16-24 GB RAM / 256-1TB",
+        bat: "7,200 mAh (120w)",
+        os: "Android 16 / MagicOS 9.0"
+      },
+      "oppox9pro": {
+        name: "OPPO Find X9 Pro",
+        price: "$21,999 MXN",
+        img: "celulares/oppox9pro img1.jpg",
+        screen: "6.78\" ProXDR AMOLED 1.5K, 120hz",
+        cpu: "Mediatek Dimensity 9500 (3 nm)",
+        ram: "16 GB RAM LPDDR5X / 512GB UFS 4.0",
+        bat: "7,500 mAh (100w)",
+        os: "Android 16 / ColorOS 16"
+      }, 
+      "oppox9ultra": {
+        name: "OPPO Find X9 Ultra",
+        price: "$26,999 MXN",
+        img: "celulares/oppox9ultra img1.jpg",
+        screen: "6.82\" LTPO AMOLED 2K, 1-120hz",
+        cpu: "Snapdragon 8 Elite Gen 5 (3 nm)",
+        ram: "12GB-16GB RAM / 256GB-512GB-1TB",
+        bat: "6,100 mAh (100w)",
+        os: "Android 16 / ColorOS 16"
+      },
+      "xiaomi17": {
+        name: "Xiaomi 17",
+        price: "$17,499 MXN",
+        img: "celulares/xiaomi17 img1.jpg",
+        screen: "6.36\" LTPO OLED 1.5K, 1-120hz",
+        cpu: "Snapdragon 8 Elite Gen 5 (3 nm)",
+        ram: "12GB-16GB RAM / 256GB-512GB-1TB",
+        bat: "5,500 mAh (90w)",
+        os: "Android 16 / HyperOS 3.0"
+      },
+      "sama37": {
+        name: "Samsung Galaxy A37",
+        price: "$7,999 MXN",
+        img: "celulares/sama37 img2.jpg",
+        screen: "6.6\" Super AMOLED 1.5K, 120hz",
+        cpu: "Mediatek Dimensity 7300",
+        ram: "6GB-8GB RAM / 128GB-256GB",
+        bat: "5,000 mAh (25w)",
+        os: "Android 16 / OneUI 8.0"
+      }, 
+      "honor600pro": {
+        name: "Honor 600 Pro",
+        price: "$14,999 MXN",
+        img: "celulares/honor600pro img2.jpg",
+        screen: "6.78\" Curved OLED 1.5K, 120hz",
+        cpu: "Snapdragon 8s Gen 4 (4 nm)",
+        ram: "12GB-16GB RAM / 256GB-512GB",
+        bat: "5,800 mAh (100w)",
+        os: "Android 16 / MagicOS 9.0"
+      },
+      "oneplus13r": {
+        name: "OnePlus 13R",
+        price: "$12,999 MXN",
+        img: "celulares/oneplus13r img1.jpg",
+        screen: "6.78\" LTPO4 AMOLED 1.5K, 1-120hz",
+        cpu: "Snapdragon 8 Gen 3 (4 nm)",
+        ram: "12GB-16GB RAM / 256GB-512GB",
+        bat: "6,000 mAh (100w)",
+        os: "Android 15 / OxygenOS 15"
+      },
+      "xiaomi15ultra": {
+        name: "Xiaomi 15 Ultra",
+        price: "$29,999 MXN",
+        img: "celulares/xiaomi15u img1.jpg",
+        screen: "6.73\" LTPO AMOLED 2K, 1-120hz",
+        cpu: "Snapdragon 8 Elite (3 nm)",
+        ram: "12GB-16GB RAM / 256GB-512GB-1TB",
+        bat: "6,000 mAh (90w)",
+        os: "Android 15 / HyperOS 2.0"
+      },
+      "nothing3": {
+        name: "Nothing Phone (3)",
+        price: "$15,999 MXN",
+        img: "celulares/nothing3 img1.jpg",
+        screen: "6.7\" Flexible OLED FHD+, 120hz",
+        cpu: "Snapdragon 8s Gen 4 / 8 Gen 3",
+        ram: "12GB-16GB RAM / 256GB-512GB",
+        bat: "5,150 mAh (65w)",
+        os: "Android 15 / Nothing OS 3.0"
+      },
+      "realmegt8pro": {
+        name: "Realme GT8 Pro",
+        price: "$17,999 MXN",
+        img: "celulares/realme8 img1.jpg",
+        screen: "6.78\" Samsung OLED 1.5K, 144hz",
+        cpu: "Snapdragon 8 Elite Gen 5 (3 nm)",
+        ram: "12GB-16GB RAM / 256GB-512GB-1TB",
+        bat: "6,500 mAh (120w)",
+        os: "Android 16 / Realme UI 6.0"
+      },
+
+      // Laptops
+      "macm4": {
+        name: "MacBook Pro 16\" (M4 Max)",
+        price: "$69,999 MXN",
+        img: "laptops/MacBook Pro 16 img1.webp",
+        screen: "16.2\" Liquid Retina XDR, 120Hz",
+        cpu: "Apple M4 Max (16 núcleos)",
+        ram: "48GB Unificada / 1TB SSD",
+        bat: "100 Wh (hasta 22 hrs)",
+        os: "macOS 16"
+      },
+      "asustuf": {
+        name: "ASUS TUF Gaming F16",
+        price: "$22,499 MXN",
+        img: "laptops/ASUS TUF Gaming F16 img1.jpg",
+        screen: "16\" FHD+, 165Hz",
+        cpu: "Intel Core i5-13450HX",
+        ram: "16GB DDR5 / 512GB SSD",
+        bat: "90 Wh",
+        os: "Windows 11 Home"
+      },
+      "legion7i": {
+        name: "Lenovo Legion Pro 7i",
+        price: "$54,999 MXN",
+        img: "laptops/Lenovo Legion Pro 7i img2.jpg",
+        screen: "16\" WQXGA IPS, 240Hz",
+        cpu: "Intel Core i9-14900HX",
+        ram: "32GB DDR5 / 2TB SSD",
+        bat: "99.9 Wh",
+        os: "Windows 11 Pro"
+      },
+      "dellxps14": {
+        name: "Dell XPS 14",
+        price: "$38,999 MXN",
+        img: "laptops/Dell XPS 14 img1.jpg",
+        screen: "14.5\" OLED 3.2K, 120Hz táctil",
+        cpu: "Intel Core Ultra 7 155H",
+        ram: "32GB LPDDR5x / 1TB SSD",
+        bat: "69.5 Wh",
+        os: "Windows 11 Pro"
+      },
+      "zephyrusg16": {
+        name: "ASUS ROG Zephyrus G16",
+        price: "$46,999 MXN",
+        img: "laptops/ASUS ROG Zephyrus G16 img1.jpg",
+        screen: "16\" OLED 2.5K, 240Hz",
+        cpu: "Intel Core Ultra 9 185H",
+        ram: "32GB LPDDR5X / 2TB SSD",
+        bat: "90 Wh",
+        os: "Windows 11 Pro"
+      },
+      "hpspectre14": {
+        name: "HP Spectre x360 14",
+        price: "$32,999 MXN",
+        img: "laptops/HP Spectre x360 14 img1.jpg",
+        screen: "14\" OLED 2.8K, 120Hz táctil",
+        cpu: "Intel Core Ultra 7 155H",
+        ram: "16GB LPDDR5x / 1TB SSD",
+        bat: "68 Wh",
+        os: "Windows 11 Home"
+      },
+      "razerblade16": {
+        name: "Razer Blade 16",
+        price: "$74,999 MXN",
+        img: "laptops/Razer Blade 16 img1.jpg",
+        screen: "16\" Mini-LED (UHD+ 120Hz / FHD+ 240Hz)",
+        cpu: "Intel Core i9-14900HX",
+        ram: "32GB DDR5 / 2TB SSD",
+        bat: "95.2 Wh",
+        os: "Windows 11 Pro"
+      },
+      "surface7": {
+        name: "Surface Laptop 7",
+        price: "$28,999 MXN",
+        img: "laptops/Surface Laptop 7 img1.jpg",
+        screen: "13.8\" PixelSense Flow, 120Hz táctil",
+        cpu: "Snapdragon X Elite (12 núcleos)",
+        ram: "16GB LPDDR5x / 512GB SSD",
+        bat: "54 Wh (hasta 20 hrs)",
+        os: "Windows 11 Home (Copilot+ PC)"
+      },
+      "predator18": {
+        name: "Acer Predator Helios 18",
+        price: "$62,999 MXN",
+        img: "laptops/Acer Predator Helios 18 img1.jpg",
+        screen: "18\" WQXGA Mini-LED, 250Hz",
+        cpu: "Intel Core i9-14900HX",
+        ram: "32GB DDR5 / 2TB SSD RAID 0",
+        bat: "90 Wh",
+        os: "Windows 11 Home"
+      },
+      "msistealth16": {
+        name: "MSI Stealth 16 Studio",
+        price: "$41,999 MXN",
+        img: "laptops/MSI Stealth 16 Studio img1.jpg",
+        screen: "16\" UHD+ IPS, 120Hz",
+        cpu: "Intel Core i9-13900H",
+        ram: "32GB DDR5 / 1TB SSD",
+        bat: "99.9 Wh",
+        os: "Windows 11 Pro"
+      },
+      "aorus15": {
+        name: "Gigabyte AORUS 15",
+        price: "$34,999 MXN",
+        img: "laptops/Gigabyte AORUS 15 img1.jpg",
+        screen: "15.6\" QHD, 165Hz",
+        cpu: "Intel Core i7-13700H",
+        ram: "16GB DDR5 / 1TB SSD",
+        bat: "99 Wh",
+        os: "Windows 11 Home"
+      },
+      "thinkpadx1": {
+        name: "ThinkPad X1 Carbon Gen 13",
+        price: "$45,999 MXN",
+        img: "laptops/ThinkPad X1 Carbon Gen 13 img2.jpg",
+        screen: "14\" WUXGA OLED, 120Hz",
+        cpu: "Intel Core Ultra 7 155U (vPro)",
+        ram: "32GB LPDDR5x / 1TB SSD",
+        bat: "57 Wh",
+        os: "Windows 11 Pro"
+      },
+      "alienwarem16": {
+        name: "Alienware m16 R2",
+        price: "$49,999 MXN",
+        img: "laptops/Alienware m16 R2 img1.jpg",
+        screen: "16\" QHD+, 240Hz, G-SYNC",
+        cpu: "Intel Core Ultra 9 185H",
+        ram: "32GB DDR5 / 1TB SSD",
+        bat: "90 Wh",
+        os: "Windows 11 Home"
+      },
+      "hpomen14": {
+        name: "HP OMEN Transcend 14",
+        price: "$36,999 MXN",
+        img: "laptops/HP OMEN Transcend 14 img1.jpg",
+        screen: "14\" OLED 2.8K, 120Hz",
+        cpu: "Intel Core Ultra 7 155H",
+        ram: "16GB LPDDR5x / 1TB SSD",
+        bat: "71 Wh (Carga Tipo-C)",
+        os: "Windows 11 Home"
+      },
+      "framework16": {
+        name: "Framework Laptop 16",
+        price: "$39,999 MXN",
+        img: "laptops/Framework Laptop 16 img1.jpg",
+        screen: "16\" WQXGA, 165Hz",
+        cpu: "AMD Ryzen 9 7940HS",
+        ram: "32GB DDR5 / 2TB SSD",
+        bat: "85 Wh",
+        os: "Windows 11 Pro / Ubuntu Linux"
+      }
+    };
+
+    function updateCompare(colId, deviceKey) {
+      if (!deviceKey) return;
+
+      const data = devicesData[deviceKey];
+
+      document.getElementById('img-' + colId).src = data.img;
+      document.getElementById('name-' + colId).innerText = data.name;
+      document.getElementById('price-' + colId).innerText = data.price;
+      document.getElementById('screen-' + colId).innerText = data.screen;
+      document.getElementById('cpu-' + colId).innerText = data.cpu;
+      document.getElementById('ram-' + colId).innerText = data.ram;
+      document.getElementById('bat-' + colId).innerText = data.bat;
+      document.getElementById('os-' + colId).innerText = data.os;
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+      const val1 = document.getElementById("select-col1").value;
+      const val2 = document.getElementById("select-col2").value;
+      updateCompare("col1", val1);
+      updateCompare("col2", val2);
+    });
+  </script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

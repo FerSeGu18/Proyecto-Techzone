@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Celulares - TechZone</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <h1><a href="index.html">TechZone</a></h1>
+      <nav>
+        <a href="index.html">Inicio</a>
+        <a href="celulares.html" class="active">Celulares</a>
+        <a href="laptops.html">Laptops</a>
+        <a href="comparaciones.html">Comparaciones</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="header-btn" id="theme-toggle-btn" aria-label="Cambiar tema">🌙 Oscuro</button>
+        <button type="button" class="header-btn cart-btn" id="cart-open-btn" aria-label="Abrir carrito">
+          🛒 Carrito (<span class="cart-count">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Celulares Recomendados</h2>
+      <p class="section-subtitle">Busca por nombre o especificaciones, filtra por marca o favoritos, y haz clic en cualquier dispositivo para ver su galería completa.</p>
+
+      <!-- BUSCADOR Y FILTROS -->
+      <div class="catalog-controls">
+        <div class="search-row">
+          <input type="search" id="search-input" class="search-input" placeholder="Buscar celular por nombre o specs (ej. Snapdragon, 200MP, OLED, iPhone)...">
+          <button type="button" id="filter-favorites-btn" class="fav-filter-btn" aria-pressed="false">
+            ❤️ Solo Favoritos (<span id="fav-filter-count">0</span>)
+          </button>
+        </div>
+        <div id="brand-filters" class="brand-filters" aria-label="Filtrar por marca"></div>
+        <p id="results-count" class="results-count">Mostrando 15 de 15 productos</p>
+      </div>
+
+      <!-- SECCIÓN DE PRODUCTOS -->
+      <div class="devices-grid">
+
+        <!-- DISPOSITIVO 1 -->
+        <div class="device-card" data-id="s26ultra" data-name="Samsung Galaxy S26 Ultra" data-brand="Samsung" data-price="32999" data-img="celulares/S26 ultra img2.jpg" data-modal="modal-1">
+          <button type="button" class="btn-fav" data-id="s26ultra" data-name="Samsung Galaxy S26 Ultra" aria-label="Agregar a favoritos">🤍</button>
+          <img class="cover-img" src="celulares/S26 ultra img2.jpg" alt="Samsung Galaxy S26 Ultra">
+          <span class="brand-tag">Samsung</span>
+          <h3>Samsung Galaxy S26 Ultra</h3>
+          <p class="price">$32,999 MXN</p>
+          <div class="card-actions">
+            <button type="button" class="btn-detail" onclick="openModal('modal-1')">Ver Detalles</button>
+            <button type="button" class="btn-buy">Comprar</button>
+          </div>
+        </div>
+
+        <!-- DISPOSITIVO 2 -->
+        <div class="device-card" data-id="oneplus15" data-name="OnePlus 15" data-brand="OnePlus" data-price="17999" data-img="celulares/oneplus 15 img1.jpg" data-modal="modal-2">
+          <button type="button" class="btn-fav" data-id="oneplus15" data-name="OnePlus 15" aria-label="Agregar a favoritos">🤍</button>
+          <img class="cover-img" src="celulares/oneplus 15 img1.jpg" alt="OnePlus 15">
+          <span class="brand-tag">OnePlus</span>
+          <h3>OnePlus 15</h3>
+          <p class="price">$17,999 MXN</p>
+          <div class="card-actions">
+            <button type="button" class="btn-detail" onclick="openModal('modal-2')">Ver Detalles</button>
+            <button type="button" class="btn-buy">Comprar</button>
+          </div>
+        </div>
+
+        <!-- DISPOSITIVO 3 -->
+        <div class="device-card" data-id="ip17pm" data-name="iPhone 17 Pro Max" data-brand="Apple" data-price="28999" data-img="celulares/ip 17 pro max img1.jpg" data-modal="modal-3">
+          <button type="button" class="btn-fav" data-id="ip17pm" data-name="iPhone 17 Pro Max" aria-label="Agregar a favoritos">🤍</button>
+          <img class="cover-img" src="celulares/ip 17 pro max img1.jpg" alt="iPhone 17 Pro Max">
+          <span class="brand-tag">Apple</span>
+          <h3>iPhone 17 Pro Max</h3>
+          <p class="price">$28,999 MXN</p>
+          <div class="card-actions">
+            <button type="button" class="btn-detail" onclick="openModal('modal-3')">Ver Detalles</button>
+            <button type="button" class="btn-buy">Comprar</button>
+          </div>
+        </div>
+
+        <!-- DISPOSITIVO 4 -->
+        <div class="device-card" data-id="ip18pm" data-name="iPhone 18 Pro Max" data-brand="Apple" data-price="30999" data-img="celulares/ip 18 pro max img1.jpg" data-modal="modal-4">
+          <button type="button" class="btn-fav" data-id="ip18pm" data-name="iPhone 18 Pro Max" aria-label="Agregar a favoritos">🤍</button>
+          <img class="cover-img" src="celulares/ip 18 pro max img1.jpg" alt="iPhone 18 Pro Max">
+          <span class="brand-tag">Apple</span>
+          <h3>iPhone 18 Pro Max</h3>
+          <p class="price">$30,999 MXN</p>
+          <div class="card-actions">
+            <button type="button" class="btn-detail" onclick="openModal('modal-4')">Ver Detalles</button>
+            <button type="button" class="btn-buy">Comprar</button>
+          </div>
+        </div>
+
+        <!-- DISPOSITIVO 5 -->
+        <div class="device-card" data-id="sams25ultra" data-name="Samsung Galaxy S25 Ultra" data-brand="Samsung" data-price="30999" data-img="celulares/s25 ultra img1.jpg" data-modal="modal-5">
+          <button type="button" class="btn-fav" data-id="sams25ultra" data-name="Samsung Galaxy S25 Ultra" aria-label="Agregar a favoritos">🤍</button>
+          <img class="cover-img" src="celulares/s25 ultra img1.jpg" alt="Samsung Galaxy S25 Ultra">
+          <span class="brand-tag">Samsung</span>
+          <h3>Samsung Galaxy S25 Ultra</h3>
+          <p class="price">$30,999 MXN</p>
+          <div class="card-actions">
+            <button type="button" class="btn-detail" onclick="openModal('modal-5')">Ver Detalles</button>
+            <button type="button" class="btn-buy">Comprar</button>
+          </div>
+        </div>
+
+        <!-- DISPOSITIVO 6 -->
+        <div class="device-card" data-id="honor8pro" data-name="Honor Magic 8 Pro" data-brand="Honor" data-price="23999" data-img="celulares/honor8pro img1.jpg" data-modal="modal-6">
+          <button type="button" class="btn-fav" data-id="honor8pro" data-name="Honor Magic 8 Pro" aria-label="Agregar a favoritos">🤍</button>
+          <img class="cover-img" src="celulares/honor8pro img1.jpg" alt="Honor Magic 8 Pro">
+          <span class="brand-tag">Honor</span>
+          <h3>Honor Magic 8 Pro</h3>
+          <p class="price">$23,999 MXN</p>
+          <div class="card-actions">
+            <button type="button" class="btn-detail" onclick="openModal('modal-6')">Ver Detalles</button>
+            <button type="button" class="btn-buy">Comprar</button>
+          </div>
+        </div>
+
+        <!-- DISPOSITIVO 7 -->
+        <div class="device-card" data-id="oppox9pro" data-name="OPPO Find X9 Pro" data-brand="OPPO" data-price="21999" data-img="celulares/oppox9pro img1.jpg" data-modal="modal-7">
+          <button type="button" class="btn-fav" data-id="oppox9pro" data-name="OPPO Find X9 Pro" aria-label="Agregar a favoritos">🤍</button>
+          <img class="cover-img" src="celulares/oppox9pro img1.jpg" alt="OPPO Find X9 Pro">
+          <span class="brand-tag">OPPO</span>
+          <h3>OPPO Find X9 Pro</h3>
+          <p class="price">$21,999 MXN</p>
+          <div class="card-actions">
+            <button type="button" class="btn-detail" onclick="openModal('modal-7')">Ver Detalles</button>
+            <button type="button" class="btn-buy">Comprar</button>
+          </div>
+        </div>
+
+        <!-- DISPOSITIVO 8 -->
+        <div class="device-card" data-id="oppox9ultra" data-name="OPPO Find X9 Ultra" data-brand="OPPO" data-price="26999" data-img="celulares/oppox9ultra img1.jpg" data-modal="modal-8">
+          <button type="button" class="btn-fav" data-id="oppox9ultra" data-name="OPPO Find X9 Ultra" aria-label="Agregar a favoritos">🤍</button>
+          <img class="cover-img" src="celulares/oppox9ultra img1.jpg" alt="OPPO Find X9 Ultra">
+          <span class="brand-tag">OPPO</span>
+          <h3>OPPO Find X9 Ultra</h3>
+          <p class="price">$26,999 MXN</p>
+          <div class="card-actions">
+            <button type="button" class="btn-detail" onclick="openModal('modal-8')">Ver Detalles</button>
+            <button type="button" class="btn-buy">Comprar</button>
+          </div>
+        </div>
+
+        <!-- DISPOSITIVO 9 -->
+        <div class="device-card" data-id="xiaomi17" data-name="Xiaomi 17" data-brand="Xiaomi" data-price="17499" data-img="celulares/xiaomi17 img1.jpg" data-modal="modal-9">
+          <button type="button" class="btn-fav" data-id="xiaomi17" data-name="Xiaomi 17" aria-label="Agregar a favoritos">🤍</button>
+          <img class="cover-img" src="celulares/xiaomi17 img1.jpg" alt="Xiaomi 17">
+          <span class="brand-tag">Xiaomi</span>
+          <h3>Xiaomi 17</h3>
+          <p class="price">$17,499 MXN</p>
+          <div class="card-actions">
+            <button type="button" class="btn-detail" onclick="openModal('modal-9')">Ver Detalles</button>
+            <button type="button" class="btn-buy">Comprar</button>
+          </div>
+        </div>
+
+        <!-- DISPOSITIVO 10 -->
+        <div class="device-card" data-id="sama37" data-name="Samsung Galaxy A37" data-brand="Samsung" data-price="7999" data-img="celulares/sama37 img1.jpg" data-modal="modal-10">
+          <button type="button" class="btn-fav" data-id="sama37" data-name="Samsung Galaxy A37" aria-label="Agregar a favoritos">🤍</button>
+          <img class="cover-img" src="celulares/sama37 img1.jpg" alt="Samsung Galaxy A37">
+          <span class="brand-tag">Samsung</span>
+          <h3>Samsung Galaxy A37</h3>
+          <p class="price">$7,999 MXN</p>
+          <div class="card-actions">
+            <button type="button" class="btn-detail" onclick="openModal('modal-10')">Ver Detalles</button>
+            <button type="button" class="btn-buy">Comprar</button>
+          </div>
+        </div>
+
+        <!-- DISPOSITIVO 11 -->
+        <div class="device-card" data-id="honor600pro" data-name="Honor 600 Pro" data-brand="Honor" data-price="14999" data-img="celulares/honor600pro img1.jpg" data-modal="modal-11">
+          <button type="button" class="btn-fav" data-id="honor600pro" data-name="Honor 600 Pro" aria-label="Agregar a favoritos">🤍</button>
+          <img class="cover-img" src="celulares/honor600pro img1.jpg" alt="Honor 600 Pro">
+          <span class="brand-tag">Honor</span>
+          <h3>Honor 600 Pro</h3>
+          <p class="price">$14,999 MXN</p>
+          <div class="card-actions">
+            <button type="button" class="btn-detail" onclick="openModal('modal-11')">Ver Detalles</button>
+            <button type="button" class="btn-buy">Comprar</button>
+          </div>
+        </div>
+
+        <!-- DISPOSITIVO 12 -->
+        <div class="device-card" data-id="oneplus13r" data-name="OnePlus 13R" data-brand="OnePlus" data-price="12999" data-img="celulares/oneplus13r img1.jpg" data-modal="modal-12">
+          <button type="button" class="btn-fav" data-id="oneplus13r" data-name="OnePlus 13R" aria-label="Agregar a favoritos">🤍</button>
+          <img class="cover-img" src="celulares/oneplus13r img1.jpg" alt="OnePlus 13R">
+          <span class="brand-tag">OnePlus</span>
+          <h3>OnePlus 13R</h3>
+          <p class="price">$12,999 MXN</p>
+          <div class="card-actions">
+            <button type="button" class="btn-detail" onclick="openModal('modal-12')">Ver Detalles</button>
+            <button type="button" class="btn-buy">Comprar</button>
+          </div>
+        </div>
+
+        <!-- DISPOSITIVO 13 -->
+        <div class="device-card" data-id="xiaomi15ultra" data-name="Xiaomi 15 Ultra" data-brand="Xiaomi" data-price="29999" data-img="celulares/xiaomi15u img1.jpg" data-modal="modal-13">
+          <button type="button" class="btn-fav" data-id="xiaomi15ultra" data-name="Xiaomi 15 Ultra" aria-label="Agregar a favoritos">🤍</button>
+          <img class="cover-img" src="celulares/xiaomi15u img1.jpg" alt="Xiaomi 15 Ultra">
+          <span class="brand-tag">Xiaomi</span>
+          <h3>Xiaomi 15 Ultra</h3>
+          <p class="price">$29,999 MXN</p>
+          <div class="card-actions">
+            <button type="button" class="btn-detail" onclick="openModal('modal-13')">Ver Detalles</button>
+            <button type="button" class="btn-buy">Comprar</button>
+          </div>
+        </div>
+
+        <!-- DISPOSITIVO 14 -->
+        <div class="device-card" data-id="nothing3" data-name="Nothing Phone (3)" data-brand="Nothing" data-price="15999" data-img="celulares/nothing3 img1.jpg" data-modal="modal-14">
+          <button type="button" class="btn-fav" data-id="nothing3" data-name="Nothing Phone (3)" aria-label="Agregar a favoritos">🤍</button>
+          <img class="cover-img" src="celulares/nothing3 img1.jpg" alt="Nothing Phone (3)">
+          <span class="brand-tag">Nothing</span>
+          <h3>Nothing Phone (3)</h3>
+          <p class="price">$15,999 MXN</p>
+          <div class="card-actions">
+            <button type="button" class="btn-detail" onclick="openModal('modal-14')">Ver Detalles</button>
+            <button type="button" class="btn-buy">Comprar</button>
+          </div>
+        </div>
+
+        <!-- DISPOSITIVO 15 -->
+        <div class="device-card" data-id="realmegt8pro" data-name="Realme GT8 Pro" data-brand="Realme" data-price="17999" data-img="celulares/realme8 img1.jpg" data-modal="modal-15">
+          <button type="button" class="btn-fav" data-id="realmegt8pro" data-name="Realme GT8 Pro" aria-label="Agregar a favoritos">🤍</button>
+          <img class="cover-img" src="celulares/realme8 img1.jpg" alt="Realme GT8 Pro">
+          <span class="brand-tag">Realme</span>
+          <h3>Realme GT8 Pro</h3>
+          <p class="price">$17,999 MXN</p>
+          <div class="card-actions">
+            <button type="button" class="btn-detail" onclick="openModal('modal-15')">Ver Detalles</button>
+            <button type="button" class="btn-buy">Comprar</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+  
+  <!-- ==================== VENTANAS MODALES ==================== -->
+
+  <!-- MODAL DISPOSITIVO 1 -->
+  <div id="modal-1" class="modal-overlay" onclick="closeModalOnOutsideClick(event, 'modal-1')">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal('modal-1')">&times;</button>
+      <div class="modal-body">
+        <div class="modal-gallery">
+          <div class="main-img-wrap">
+            <img id="main-1" src="celulares/S26 ultra img1.jpg" alt="Vista Principal">
+          </div>
+          <div class="thumbs-wrap">
+            <img class="thumb-img active" src="celulares/S26 ultra img1.jpg" onclick="swapImage(this, 'main-1')">
+            <img class="thumb-img" src="celulares/s26 ultra img2.jpg" onclick="swapImage(this, 'main-1')">
+            <img class="thumb-img" src="celulares/s26 ultra img3.jpg" onclick="swapImage(this, 'main-1')">
+          </div>
+        </div>
+        <div class="modal-info">
+          <h2>Samsung Galaxy S26 Ultra</h2>
+          <p>El Samsung Galaxy S26 Ultra es el flagship insignia de gama alta de la marca, enfocado en máximo rendimiento, fotografía avanzada con IA y pantalla de alta fidelidad con S-Pen integrado.</p>
+          <ul class="specs-list">
+            <li><strong>Pantalla:</strong> 6.8" AMOLED 2X, QHD(1440 x 3120 ppp), 1-120Hz</li>
+            <li><strong>Procesador:</strong> Snapdragon 8 Elite Gen 5 for Galaxy (3 nm)</li>
+            <li><strong>RAM / Almacenamiento:</strong> 12-16 GB / 256GB-512GB-1TB</li>
+            <li><strong>Cámara Principal:</strong> Principa de 200MP, Ultra Gran Angular de 50MP, Teleobjetivo de 10MP (zoom optico 3x)</li>
+            <li><strong>Batería:</strong> 5,000 mAh (Carga rápida 60W)</li>
+            <li><strong>Sistema:</strong> Android 16 con One UI 8.5</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DISPOSITIVO 2 -->
+  <div id="modal-2" class="modal-overlay" onclick="closeModalOnOutsideClick(event, 'modal-2')">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal('modal-2')">&times;</button>
+      <div class="modal-body">
+        <div class="modal-gallery">
+          <div class="main-img-wrap">
+            <img id="main-2" src="celulares/oneplus 15 img1.jpg" alt="Vista Principal">
+          </div>
+          <div class="thumbs-wrap">
+            <img class="thumb-img active" src="celulares/oneplus 15 img1.jpg" onclick="swapImage(this, 'main-2')">
+            <img class="thumb-img" src="celulares/oneplus 15 img2.jpg" onclick="swapImage(this, 'main-2')">
+            <img class="thumb-img" src="celulares/oneplus 15 img 3.jpg" onclick="swapImage(this, 'main-2')">
+          </div>
+        </div>
+        <div class="modal-info">
+          <h2>OnePlus 15</h2>
+          <p>Flagship de alta gama orientado al rendimiento extremo, fluidez de pantalla superior y carga ultrarrápida.</p>
+          <ul class="specs-list">
+            <li><strong>Pantalla:</strong> 6.82" LTPO4 AMOLED 2K (1440p), 1-120Hz, 4500 nits.</li>
+            <li><strong>Procesador:</strong> Qualcomm Snapdragon 8 Elite Gen 5 (3 nm).</li>
+            <li><strong>RAM / Almacenamiento:</strong> 12GB/16GB RAM LPDDR5X | 256GB/ 512GB/1TB UFS 4.0.</li>
+            <li><strong>Cámaras:</strong> Principal 50 MP (OIS) + Gran Angular 50 MP + Teleobjetivo 50 MP (zoom 3x). Frontal: 32 MP.</li>
+            <li><strong>Batería:</strong> 6,000 mAh | Carga rápida 120W cable, 50W inalámbrica.</li>
+            <li><strong>Sistema:</strong> OxygenOS 16 basado en Android 16.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DISPOSITIVO 3 -->
+  <div id="modal-3" class="modal-overlay" onclick="closeModalOnOutsideClick(event, 'modal-3')">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal('modal-3')">&times;</button>
+      <div class="modal-body">
+        <div class="modal-gallery">
+          <div class="main-img-wrap">
+            <img id="main-3" src="celulares/ip 17 pro max img1.jpg" alt="Vista Principal">
+          </div>
+          <div class="thumbs-wrap">
+            <img class="thumb-img active" src="celulares/ip 17 pro max img1.jpg" onclick="swapImage(this, 'main-3')">
+            <img class="thumb-img" src="celulares/ip 17 pro max img2.jpg" onclick="swapImage(this, 'main-3')">
+            <img class="thumb-img" src="celulares/ip 17 pro max img3.jpg" onclick="swapImage(this, 'main-3')">
+          </div>
+        </div>
+        <div class="modal-info">
+          <h2>iPhone 17 Pro Max</h2>
+          <p>El buque insignia de Apple con chasis de titanio, máximo rendimiento gráfico y y ecosistema pro de fotografía.</p>
+          <ul class="specs-list">
+            <li><strong>Pantalla:</strong> 6.9" Super Retina XDR OLED, ProMotion 120Hz, 3000 nits.</li>
+            <li><strong>Procesador:</strong> Apple A19 Pro (3 nm).</li>
+            <li><strong>RAM / Almacenamiento:</strong> 12GB RAM | 256GB/512GB/1TB NVMe.</li>
+            <li><strong>Cámaras:</strong> Principal 48 MP + Ultra Gran Angular 48 MP + Periscopio 48 MP (Zoom óptico 5x). Frontal: 18 MP Center Stage.</li>
+            <li><strong>Batería:</strong> 4,850 mAh | Carga rápida 35W, MagSafe 25W.</li>
+            <li><strong>Sistema:</strong> IOS 19 con soporte para Apple Intelligence.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DISPOSITIVO 4 -->
+  <div id="modal-4" class="modal-overlay" onclick="closeModalOnOutsideClick(event, 'modal-4')">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal('modal-4')">&times;</button>
+      <div class="modal-body">
+        <div class="modal-gallery">
+          <div class="main-img-wrap">
+            <img id="main-4" src="celulares/ip 18 pro max img1.jpg" alt="Vista Principal">
+          </div>
+          <div class="thumbs-wrap">
+            <img class="thumb-img active" src="celulares/ip 18 pro max img1.jpg" onclick="swapImage(this, 'main-4')">
+            <img class="thumb-img" src="celulares/ip 18 pro max img2.jpg" onclick="swapImage(this, 'main-4')">
+            <img class="thumb-img" src="celulares/ip 18 pro max img3.jpg" onclick="swapImage(this, 'main-4')">
+          </div>
+        </div>
+        <div class="modal-info">
+          <h2>iPhone 18 Pro Max</h2>
+          <p>Superflagship conceptual de próxima generación con procesador de 2nm y módulo fotográfico con apertura variable.</p>
+          <ul class="specs-list">
+            <li><strong>Pantalla:</strong> 6.9" Super Retina XDR OLED, ProMotion 120Hz, Face ID bajo pantalla.</li>
+            <li><strong>Procesador:</strong> Apple A20 Pro (2 nm N2P).</li>
+            <li><strong>RAM / Almacenamiento:</strong> 12GB/16GB RAM | 256GB/512GB/1TB/ 2TB NVMe.</li>
+            <li><strong>Cámaras:</strong> Principal 48 MP (Apertura variable f/1.4-f/4.0) + Ultra Wide 48 MP + Periscopio Tetraprism 48 MP (Zoom 6x). Frontal: 24 MP.</li>
+            <li><strong>Batería:</strong> 5,100 mAh | Carga rápida 45W, MagSafe 30W.</li>
+            <li><strong>Sistema:</strong> IOS 20 con IA generativa integrada de segunda generación.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DISPOSITIVO 5 -->
+  <div id="modal-5" class="modal-overlay" onclick="closeModalOnOutsideClick(event, 'modal-5')">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal('modal-5')">&times;</button>
+      <div class="modal-body">
+        <div class="modal-gallery">
+          <div class="main-img-wrap">
+            <img id="main-5" src="celulares/s25 ultra img1.jpg" alt="Vista Principal">
+          </div>
+          <div class="thumbs-wrap">
+            <img class="thumb-img active" src="celulares/s25 ultra img1.jpg" onclick="swapImage(this, 'main-5')">
+            <img class="thumb-img" src="celulares/s25 ultra img2.jpeg" onclick="swapImage(this, 'main-5')">
+            <img class="thumb-img" src="celulares/s25 ultra img3.jpg" onclick="swapImage(this, 'main-5')">
+          </div>
+        </div>
+        <div class="modal-info">
+          <h2>Samsung Galaxy S25 Ultra</h2>
+          <p>Flagship tope de gama de Samsung con chasis ultraligero de titanio, S-Pen integrado y Galaxy Al avanzado.</p>
+          <ul class="specs-list">
+            <li><strong>Pantalla:</strong> 6.9" Dynamic AMOLED 2X, QHD+, 1-120Hz, Gorilla Armor antirreflejos.</li>
+            <li><strong>Procesador:</strong> Snapdragon 8 Elite for Galaxy (3 nm).</li>
+            <li><strong>RAM / Almacenamiento:</strong> 12GB/16GB RAM LPDDR5X | 256GB/ 512GB/1TB UFS 4.0.</li>
+            <li><strong>Cámaras:</strong> Principal 200 MP + Gran Angular 50 MP + Teleobjetivo 10 MP (3x) + Periscopio 50 MP (5x). Frontal: 12 MP.</li>
+            <li><strong>Batería:</strong> 5,000 mAh | Carga 45W cable, 15W inalámbrica.</li>
+            <li><strong>Sistema:</strong> Android 15 con One UI 7.1 (7 años de actualizaciones).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DISPOSITIVO 6 -->
+  <div id="modal-6" class="modal-overlay" onclick="closeModalOnOutsideClick(event, 'modal-6')">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal('modal-6')">&times;</button>
+      <div class="modal-body">
+        <div class="modal-gallery">
+          <div class="main-img-wrap">
+            <img id="main-6" src="celulares/honor8pro img1.jpg" alt="Vista Principal">
+          </div>
+          <div class="thumbs-wrap">
+            <img class="thumb-img active" src="celulares/honor8pro img1.jpg" onclick="swapImage(this, 'main-6')">
+            <img class="thumb-img" src="celulares/honor8pro img2.jpg" onclick="swapImage(this, 'main-6')">
+            <img class="thumb-img" src="celulares/honor8pro img3.jpg" onclick="swapImage(this, 'main-6')">
+          </div>
+        </div>
+        <div class="modal-info">
+          <h2>Honor Magic 8 Pro</h2>
+          <p>Exponente en fotografía de retrato e IA, batería masiva de silicio-carbono y protección ocular avanzada.</p>
+          <ul class="specs-list">
+            <li><strong>Pantalla:</strong> 6.71" LTPO OLED, 1.5K (1256x2808), 120Hz, PWM 4320Hz.</li>
+            <li><strong>Procesador:</strong> Qualcomm Snapdragon 8 Elite Gen 5 (3 nm).</li>
+            <li><strong>RAM / Almacenamiento:</strong> 12GB/16GB/24GB RAM | 256GB/512GB / 1TB.</li>
+            <li><strong>Cámaras:</strong> Principal 50 MP (OmniVision) + Gran Angular 50 MP + Periscopio Telefoto 200 MP (Zoom 3.7x). Frontal: 50 MP + 3D Depth.</li>
+            <li><strong>Batería:</strong> 7,200 mAh (Silicio-Carbono) | Carga 120W cable, 80W inalámbrica.</li>
+            <li><strong>Sistema:</strong> MagicOS 9.0 basado en Android 16.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DISPOSITIVO 7 -->
+  <div id="modal-7" class="modal-overlay" onclick="closeModalOnOutsideClick(event, 'modal-7')">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal('modal-7')">&times;</button>
+      <div class="modal-body">
+        <div class="modal-gallery">
+          <div class="main-img-wrap">
+            <img id="main-7" src="celulares/oppox9pro img1.jpg" alt="Vista Principal">
+          </div>
+          <div class="thumbs-wrap">
+            <img class="thumb-img active" src="celulares/oppox9pro img1.jpg" onclick="swapImage(this, 'main-7')">
+            <img class="thumb-img" src="celulares/oppox9pro img2.jpg" onclick="swapImage(this, 'main-7')">
+            <img class="thumb-img" src="celulares/oppox9pro img3.jpg" onclick="swapImage(this, 'main-7')">
+          </div>
+        </div>
+        <div class="modal-info">
+          <h2>OPPO Find X9 Pro</h2>
+          <p>Potencia fotográfica firmada por Hasselblad con gigantesco sensor de 200MP y tecla física interactiva Snap Key.</p>
+          <ul class="specs-list">
+            <li><strong>Pantalla:</strong> 6.78" ProXDR AMOLED 1.5K, 120Hz, PWM 2160Hz.</li>
+            <li><strong>Procesador:</strong> MediaTek Dimensity 9500 (3 nm).</li>
+            <li><strong>RAM / Almacenamiento:</strong> 16GB RAM LPDDR5X | 512GB UFS 4.0.</li>
+            <li><strong>Cámaras:</strong> Hasselblad Master System: Principal 200 MP + Gran Angular 50 MP + Periscopio 200 MP. Frontal: 32 MP.</li>
+            <li><strong>Batería:</strong> 7,500 mAh (Silicio-Carbono) | Carga 100W SuperVOOC, 50W AirVOOC.</li>
+            <li><strong>Sistema:</strong> ColorOS 16 basado en Android 16.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DISPOSITIVO 8 -->
+  <div id="modal-8" class="modal-overlay" onclick="closeModalOnOutsideClick(event, 'modal-8')">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal('modal-8')">&times;</button>
+      <div class="modal-body">
+        <div class="modal-gallery">
+          <div class="main-img-wrap">
+            <img id="main-8" src="celulares/oppox9ultra img1.jpg" alt="Vista Principal">
+          </div>
+          <div class="thumbs-wrap">
+            <img class="thumb-img active" src="celulares/oppox9ultra img1.jpg" onclick="swapImage(this, 'main-8')">
+            <img class="thumb-img" src="celulares/oppox9ultra img2.jpg" onclick="swapImage(this, 'main-8')">
+            <img class="thumb-img" src="celulares/oppox9ultra img3.jpg" onclick="swapImage(this, 'main-8')">
+          </div>
+        </div>
+        <div class="modal-info">
+          <h2>OPPO Find X9 Ultra</h2>
+          <p>Referente definitivo en fotografía móvil con doble sensor periscópico y ópticas avanzadas Hasselblad.</p>
+          <ul class="specs-list">
+            <li><strong>Pantalla:</strong> 6.82" LTPO AMOLED 2K (1440p), 1-120Hz, 4500 nits.</li>
+            <li><strong>Procesador:</strong> Qualcomm Snapdragon 8 Elite Gen 5 (3 nm).</li>
+            <li><strong>RAM / Almacenamiento:</strong> 12GB/16GB RAM 256GB/512GB/1TB UFS 4.0.</li>
+            <li><strong>Cámaras:</strong> Cuádruple 50 MP (Sensor 1" + Gran Angular + Teleobjetivo 3x + Periscopio 6x). Frontal: 32 MP.</li>
+            <li><strong>Batería:</strong> 6,100 mAh | Carga 100W por cable, 50W inalámbrica.</li>
+            <li><strong>Sistema:</strong> ColorOS 16 basado en Android 16.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DISPOSITIVO 9 -->
+  <div id="modal-9" class="modal-overlay" onclick="closeModalOnOutsideClick(event, 'modal-9')">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal('modal-9')">&times;</button>
+      <div class="modal-body">
+        <div class="modal-gallery">
+          <div class="main-img-wrap">
+            <img id="main-9" src="celulares/xiaomi17 img1.jpg" alt="Vista Principal">
+          </div>
+          <div class="thumbs-wrap">
+            <img class="thumb-img active" src="celulares/xiaomi17 img1.jpg" onclick="swapImage(this, 'main-9')">
+            <img class="thumb-img" src="celulares/xiaomi17 img2.jpg" onclick="swapImage(this, 'main-9')">
+            <img class="thumb-img" src="celulares/xiaomi17 img3.jpg" onclick="swapImage(this, 'main-9')">
+          </div>
+        </div>
+        <div class="modal-info">
+          <h2>Xiaomi 17</h2>
+          <p>Flagship compacto con marcos ultrafinos, óptica Leica Summilux y máxima potencia en formato contenido.</p>
+          <ul class="specs-list">
+            <li><strong>Pantalla:</strong> 6.36" LTPO OLED 1.5K, 1-120Hz, Dolby Vision, 3200 nits.</li>
+            <li><strong>Procesador:</strong> Qualcomm Snapdragon 8 Elite Gen 5 (3 nm).</li>
+            <li><strong>RAM / Almacenamiento:</strong> 12GB/16GB RAM | 256GB/512GB/1TB UFS 4.0.</li>
+            <li><strong>Cámaras:</strong> Leica Triple 50 MP (Principal Light Fusion 900 + Ultra Wide + Teleobjetivo 3.2x). Frontal: 32 MP.</li>
+            <li><strong>Batería:</strong> 5,500 mAh | Carga rápida 90W cable, 50W inalámbrica.</li>
+            <li><strong>Sistema:</strong> Xiaomi HyperOS 3.0 basado en Android 16.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DISPOSITIVO 10 -->
+  <div id="modal-10" class="modal-overlay" onclick="closeModalOnOutsideClick(event, 'modal-10')">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal('modal-10')">&times;</button>
+      <div class="modal-body">
+        <div class="modal-gallery">
+          <div class="main-img-wrap">
+            <img id="main-10" src="celulares/sama37 img1.jpg" alt="Vista Principal">
+          </div>
+          <div class="thumbs-wrap">
+            <img class="thumb-img active" src="celulares/sama37 img1.jpg" onclick="swapImage(this, 'main-10')">
+            <img class="thumb-img" src="celulares/sama37 img2.jpg" onclick="swapImage(this, 'main-10')">
+            <img class="thumb-img" src="celulares/sama37 img3.jpg" onclick="swapImage(this, 'main-10')">
+          </div>
+        </div>
+        <div class="modal-info">
+          <h2>Samsung Galaxy A37</h2>
+          <p>Smartphone de gama media equilibrado con pantalla AMOLED brillante, protección IP67 y soporte extendido.</p>
+          <ul class="specs-list">
+            <li><strong>Pantalla:</strong> 6.6" Super AMOLED, FHD+ (1080x2340), 120Hz, 1200 nits.</li>
+            <li><strong>Procesador:</strong> Exynos 1480/MediaTek Dimensity 7300.</li>
+            <li><strong>RAM / Almacenamiento:</strong> 6GB/8GB RAM | 128GB/256GB (Expandible vía microSD).</li>
+            <li><strong>Cámaras:</strong> Triple 50 MP (OIS) + Gran Angular 8 MP + Macro 5 MP. Frontal: 13 MP.</li>
+            <li><strong>Batería:</strong> 5,000 mAh | Carga rápida 25W por cable.</li>
+            <li><strong>Sistema:</strong> Android 16 con One UI 8.0 (6 años de actualizaciones).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DISPOSITIVO 11 -->
+  <div id="modal-11" class="modal-overlay" onclick="closeModalOnOutsideClick(event, 'modal-11')">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal('modal-11')">&times;</button>
+      <div class="modal-body">
+        <div class="modal-gallery">
+          <div class="main-img-wrap">
+            <img id="main-11" src="celulares/honor600pro img1.jpg" alt="Vista Principal">
+          </div>
+          <div class="thumbs-wrap">
+            <img class="thumb-img active" src="celulares/honor600pro img1.jpg" onclick="swapImage(this, 'main-11')">
+            <img class="thumb-img" src="celulares/honor600pro img2.jpg" onclick="swapImage(this, 'main-11')">
+            <img class="thumb-img" src="celulares/honor600pro img3.jpg" onclick="swapImage(this, 'main-11')">
+          </div>
+        </div>
+        <div class="modal-info">
+          <h2>Honor 600 Pro</h2>
+          <p>Gama alta accesible con énfasis en retratos de estudio, diseño curvo refinado y carga ultra rápida.</p>
+          <ul class="specs-list">
+            <li><strong>Pantalla:</strong> 6.78" Curved OLED 1.5K, 120Hz, 4000 nits peak.</li>
+            <li><strong>Procesador:</strong> Qualcomm Snapdragon 8s Gen 4 (4 nm).</li>
+            <li><strong>RAM / Almacenamiento:</strong> 12GB/16GB RAM | 256GB/512GB almacenamiento.</li>
+            <li><strong>Cámaras:</strong> Principal 50 MP (H9000 OIS) + Telefoto 50 MP (2.5x OIS) + Gran Angular 12 MP. Frontal: 50 MP Dual.</li>
+            <li><strong>Batería:</strong> 5,800 mAh | Carga 100W cable, 66W inalámbrica.</li>
+            <li><strong>Sistema:</strong> MagicOS 9.0 basado en Android 16.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DISPOSITIVO 12 -->
+  <div id="modal-12" class="modal-overlay" onclick="closeModalOnOutsideClick(event, 'modal-12')">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal('modal-12')">&times;</button>
+      <div class="modal-body">
+        <div class="modal-gallery">
+          <div class="main-img-wrap">
+            <img id="main-12" src="celulares/oneplus13r img1.jpg" alt="Vista Principal">
+          </div>
+          <div class="thumbs-wrap">
+            <img class="thumb-img active" src="celulares/oneplus13r img1.jpg" onclick="swapImage(this, 'main-12')">
+            <img class="thumb-img" src="celulares/oneplus13r img2.jpg" onclick="swapImage(this, 'main-12')">
+            <img class="thumb-img" src="celulares/oneplus13r img3.jpg" onclick="swapImage(this, 'main-12')">
+          </div>
+        </div>
+        <div class="modal-info">
+          <h2>OnePlus 13R</h2>
+          <p>Insignia económico de gran rendimiento enfocado en gaming, autonomía superior y y excelente pantalla.</p>
+          <ul class="specs-list">
+            <li><strong>Pantalla:</strong> 6.78" LTPO4 AMOLED 1.5K, 1-120Hz, 4500 nits.</li>
+            <li><strong>Procesador:</strong> Qualcomm Snapdragon 8 Gen 3 (4 nm).</li>
+            <li><strong>RAM / Almacenamiento:</strong> 12GB/16GB RAM LPDDR5X | 256GB/ 512GB UFS 4.0.</li>
+            <li><strong>Cámaras:</strong> Principal 50 MP (Sony LYT-808 OIS) + Gran Angular 8 MP + Macro 2 MP. Frontal: 16 MP.</li>
+            <li><strong>Batería:</strong> 6,000 mAh | Carga rápida 100W SUPERVOOC.</li>
+            <li><strong>Sistema:</strong> OxygenOS 15 basado en Android 15.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DISPOSITIVO 13 -->
+  <div id="modal-13" class="modal-overlay" onclick="closeModalOnOutsideClick(event, 'modal-13')">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal('modal-13')">&times;</button>
+      <div class="modal-body">
+        <div class="modal-gallery">
+          <div class="main-img-wrap">
+            <img id="main-13" src="celulares/xiaomi15u img1.jpg" alt="Vista Principal">
+          </div>
+          <div class="thumbs-wrap">
+            <img class="thumb-img active" src="celulares/xiaomi15u img1.jpg" onclick="swapImage(this, 'main-13')">
+            <img class="thumb-img" src="celulares/xiaomi15u img2.jpg" onclick="swapImage(this, 'main-13')">
+            <img class="thumb-img" src="celulares/xiaomi15u img3.jpg" onclick="swapImage(this, 'main-13')">
+          </div>
+        </div>
+        <div class="modal-info">
+          <h2>Xiaomi 15 Ultra</h2>
+          <p>Cameraphone definitivo con sensor principal Leica de 1 pulgada y zoom periscópico de 200MP.</p>
+          <ul class="specs-list">
+            <li><strong>Pantalla:</strong> 6.73" LTPO AMOLED 2K (1440p), 1-120Hz, 3000 nits.</li>
+            <li><strong>Procesador:</strong> Qualcomm Snapdragon 8 Elite (3 nm).</li>
+            <li><strong>RAM / Almacenamiento:</strong> 12GB/16GB RAM | 256GB/512GB/1TB UFS 4.0.</li>
+            <li><strong>Cámaras:</strong> Leica Quad 50 MP (1" OIS) + Gran Angular 50 MP + Telefoto 50 MP (3.2x) + Periscopio 200 MP (4.3x). Frontal: 32 MP.</li>
+            <li><strong>Batería:</strong> 6,000 mAh | Carga 90W por cable, 80W inalámbrica.</li>
+            <li><strong>Sistema:</strong> Xiaomi HyperOS 2.0 basado en Android 15.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DISPOSITIVO 14 -->
+  <div id="modal-14" class="modal-overlay" onclick="closeModalOnOutsideClick(event, 'modal-14')">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal('modal-14')">&times;</button>
+      <div class="modal-body">
+        <div class="modal-gallery">
+          <div class="main-img-wrap">
+            <img id="main-14" src="celulares/nothing3 img1.jpg" alt="Vista Principal">
+          </div>
+          <div class="thumbs-wrap">
+            <img class="thumb-img active" src="celulares/nothing3 img1.jpg" onclick="swapImage(this, 'main-14')">
+            <img class="thumb-img" src="celulares/nothing3 img2.jpg" onclick="swapImage(this, 'main-14')">
+            <img class="thumb-img" src="celulares/nothing3 img3.jpg" onclick="swapImage(this, 'main-14')">
+          </div>
+        </div>
+        <div class="modal-info">
+          <h2>Nothing Phone (3)</h2>
+          <p>Diseño transparente icónico con interfaz Glyph mejorada, software limpio y balance óptimo.</p>
+          <ul class="specs-list">
+            <li><strong>Pantalla:</strong> 6.7" Flexible OLED FHD+, 120Hz adaptativo, 1600 nits.</li>
+            <li><strong>Procesador:</strong> Qualcomm Snapdragon 8s Gen 4/8 Gen 3.</li>
+            <li><strong>RAM / Almacenamiento:</strong> 12GB/16GB RAM | 256GB/512GB UFS 3.1 /4.0.</li>
+            <li><strong>Cámaras:</strong> Principal 50 MP (OIS) + Ultra Gran Angular 50 MP + Teleobjetivo 50 MP (3x). Frontal: 32 MP.</li>
+            <li><strong>Batería:</strong> 5,150 mAh | Carga 65W cable, 15W inalámbrica.</li>
+            <li><strong>Sistema:</strong> Nothing OS 3.0 basado en Android 15.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DISPOSITIVO 15 -->
+  <div id="modal-15" class="modal-overlay" onclick="closeModalOnOutsideClick(event, 'modal-15')">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal('modal-15')">&times;</button>
+      <div class="modal-body">
+        <div class="modal-gallery">
+          <div class="main-img-wrap">
+            <img id="main-15" src="celulares/realme8 img1.jpg" alt="Vista Principal">
+          </div>
+          <div class="thumbs-wrap">
+            <img class="thumb-img active" src="celulares/realme8 img1.jpg" onclick="swapImage(this, 'main-15')">
+            <img class="thumb-img" src="celulares/realme8 img2.jpg" onclick="swapImage(this, 'main-15')">
+            <img class="thumb-img" src="celulares/realme8 img3.jpg" onclick="swapImage(this, 'main-15')">
+          </div>
+        </div>
+        <div class="modal-info">
+          <h2>Realme GT8 Pro</h2>
+          <p>Flagship killer de máxima aceleración con rendimiento térmico avanzado y batería de autonomía prolongada.</p>
+          <ul class="specs-list">
+            <li><strong>Pantalla:</strong> 6.78" Samsung OLED 1.5K, 144Hz, PWM 2160Hz, 6000 nits.</li>
+            <li><strong>Procesador:</strong> Qualcomm Snapdragon 8 Elite Gen 5 (3 nm).</li>
+            <li><strong>RAM / Almacenamiento:</strong> 12GB/16GB RAM LPDDR5X | 256GB/ 512GB/1TB UFS 4.0.</li>
+            <li><strong>Cámaras:</strong> Principal 50 MP (Sony OIS) + Periscopio Telefoto 50 MP (3x) + Ultra Gran Angular 8 MP. Frontal: 32 MP.</li>
+            <li><strong>Batería:</strong> 6,500 mAh | Carga ultrarrápida 120W UltraDart.</li>
+            <li><strong>Sistema:</strong> Realme UI 6.0 basado en Android 16.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 TechZone</p>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    function openModal(modalId) {
+      document.getElementById(modalId).classList.add('active');
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove('active');
+    }
+
+    function closeModalOnOutsideClick(event, modalId) {
+      if (event.target.classList.contains('modal-overlay')) {
+        closeModal(modalId);
+      }
+    }
+
+    function swapImage(thumbElement, mainImgId) {
+      const mainImg = document.getElementById(mainImgId);
+      mainImg.src = thumbElement.src;
+
+      const parentThumbs = thumbElement.parentElement.querySelectorAll('.thumb-img');
+      parentThumbs.forEach(thumb => thumb.classList.remove('active'));
+
+      thumbElement.classList.add('active');
+    }
+  </script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

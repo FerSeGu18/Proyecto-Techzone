@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio - TechZone</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1><a href="index.html">TechZone</a></h1>
+      <nav>
+        <a href="index.html" class="active">Inicio</a>
+        <a href="celulares.html">Celulares</a>
+        <a href="laptops.html">Laptops</a>
+        <a href="comparaciones.html">Comparaciones</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="header-btn" id="theme-toggle-btn" aria-label="Cambiar tema">🌙 Oscuro</button>
+        <button type="button" class="header-btn cart-btn" id="cart-open-btn" aria-label="Abrir carrito">
+          🛒 Carrito (<span class="cart-count">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <h2>Bienvenido a TechZone</h2>
+      <p>Explora los mejores celulares y laptops de última generación, compara sus especificaciones lado a lado, guarda tus favoritos y realiza tus pedidos en línea con total facilidad.</p>
+      <div class="hero-cta">
+        <a href="celulares.html" class="btn-primary">Explorar Celulares</a>
+        <a href="laptops.html" class="btn-secondary">Explorar Laptops</a>
+        <a href="comparaciones.html" class="btn-secondary">Comparar Dispositivos</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Destacados</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Celulares</h3>
+          <p>Modelos recomendados de gama media y flagship con galería interactiva, filtros por marca y búsqueda en tiempo real.</p>
+          <a href="celulares.html">Ver catálogo de celulares →</a>
+        </div>
+        <div class="card">
+          <h3>Laptops</h3>
+          <p>Equipos para estudio, trabajo creativo y gaming extremo con especificaciones completas y compra directa.</p>
+          <a href="laptops.html">Ver catálogo de laptops →</a>
+        </div>
+        <div class="card">
+          <h3>Comparaciones</h3>
+          <p>Compara pantallas, procesadores, memoria, batería y precios lado a lado antes de decidir.</p>
+          <a href="comparaciones.html">Ir al comparador →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="mis-pedidos">
+      <h2>Mis Pedidos y Estadísticas</h2>
+      <p class="section-subtitle">Consulta tus métricas de compra y gestiona tu historial de pedidos guardados en tiempo real.</p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Pedidos Totales</span>
+          <span class="stat-value" id="stat-total-orders">0</span>
+        </div>
+        <div class="stat-card stat-active">
+          <span class="stat-label">Activos</span>
+          <span class="stat-value" id="stat-active-orders">0</span>
+        </div>
+        <div class="stat-card stat-cancelled">
+          <span class="stat-label">Cancelados</span>
+          <span class="stat-value" id="stat-cancelled-orders">0</span>
+        </div>
+        <div class="stat-card stat-spent">
+          <span class="stat-label">Total Invertido</span>
+          <span class="stat-value" id="stat-total-spent">$0 MXN</span>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Folio</th>
+              <th>Fecha</th>
+              <th>Cliente</th>
+              <th>Productos</th>
+              <th>Total</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="orders-table-body">
+            <tr>
+              <td colspan="7" class="orders-empty-cell">Cargando historial de pedidos...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 TechZone</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
