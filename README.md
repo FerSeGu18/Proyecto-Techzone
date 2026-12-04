@@ -2,7 +2,7 @@
 
 **TechZone** es una aplicación web interactiva de catálogo, comparación y compra de dispositivos tecnológicos (celulares y laptops), desarrollada como proyecto integrador. Evoluciona un sitio web estático hacia una experiencia completa en el lado del cliente con persistencia de datos en `localStorage`, diseño 100% responsivo y validaciones estrictas de formulario.
 
-- **Demo en producción (Vercel):** [PONER LINK DE VERCEL AQUÍ]
+- **Demo en producción (Vercel):** [https://techzone-tau.vercel.app](https://techzone-tau.vercel.app)
 
 ---
 
